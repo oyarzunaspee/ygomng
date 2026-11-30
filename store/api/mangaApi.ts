@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { ComparisonResponse } from "../types";
 import type { VolumeResponse } from "../../pages/@edition/types";
+import type { ComparisonResponse } from "../../pages/@edition/chapter/@chapter/types";
 
 
 type VolumeParams = {
