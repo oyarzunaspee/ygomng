@@ -1,31 +1,33 @@
-import { useState, useEffect } from "react";
-import type { PageFilters } from "../../../types";
-import WarningMessage from "../../../../../components/Warning";
+// external libraries
+import { useEffect } from "react";
 import { useWatch } from "react-hook-form";
-import { CommonProps } from "../../+Page";
+import { usePageContext } from "vike-react/usePageContext";
+// types
+import type { DataFilterResponse } from "../../../../types";
+import type { CommonProps } from "../FormBase";
+// components
+import WarningMessage from "../../../../../../components/Warning";
 
-interface Props {
-    options: PageFilters[]
-    excludedOptions: { bunkoban: string[], original: string[] }
-}
 
-const PageSelect = ({ options, excludedOptions, setValue, register, control }: Props & Omit<CommonProps, "getValues">) => {
+const PageFilterSelection = ({ setValue, register, control }: Omit<CommonProps, "getValues">) => {
+    const { data } = usePageContext()
+    const { filterData } = data as DataFilterResponse
 
     const selectedPageFilter = useWatch({
         control,
-        name: "page_filter",
-        defaultValue: null
-    });
-    
+        name: "page_filter"
+    })
+
+
     const bunkoban = useWatch({
         control,
         name: "bunkoban"
-    });
+    })
 
 
     const returnConditionals = (query: string) => {
-        const bunkobanConditional = bunkoban && excludedOptions["bunkoban"].includes(query)
-        const originalConditional = !bunkoban && excludedOptions["original"].includes(query)
+        const bunkobanConditional = bunkoban && filterData.editionExcludedPageFilters["bunkoban"].includes(query)
+        const originalConditional = !bunkoban && filterData.editionExcludedPageFilters["original"].includes(query)
         return { bunkobanConditional, originalConditional }
     }
 
@@ -54,8 +56,7 @@ const PageSelect = ({ options, excludedOptions, setValue, register, control }: P
 
     return (
         <>
-
-            {options.map((option) => {
+            {filterData.page.map(option => {
                 const isFilterAvailable = checkAvailability(option.query)
                 const warning = addWarning(option.query)
                 return (
@@ -77,6 +78,7 @@ const PageSelect = ({ options, excludedOptions, setValue, register, control }: P
                             </span>
                             <input
                                 {...register("page_filter")}
+                                checked={selectedPageFilter === option.query}
                                 value={option.query}
                                 disabled={isFilterAvailable}
                                 type="radio" className="radio"
@@ -93,4 +95,4 @@ const PageSelect = ({ options, excludedOptions, setValue, register, control }: P
     )
 }
 
-export default PageSelect;
+export default PageFilterSelection;

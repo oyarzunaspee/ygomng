@@ -1,16 +1,25 @@
 // external libraries
 import { useEffect } from "react";
 import { useWatch } from "react-hook-form";
+import { usePageContext } from "vike-react/usePageContext";
 // components
-import WarningMessage from "../../../../../components/Warning";
+import WarningMessage from "../../../../../../components/Warning";
 // types
-import type { CommonProps } from "../../+Page";
+import type { CommonProps } from "../FormBase";
+import type { DataFilterResponse } from "../../../../types";
 
-const SagaSelect = ({ register, setValue, sagas, control }: {sagas: string[]} & Omit<CommonProps, "getValues">) => {
+
+const SagaSelection = ({ register, setValue, control }: Omit<CommonProps, "getValues">) => {
+    const { data } = usePageContext()
+    const { filterData } = data as DataFilterResponse
 
     const bunkoban = useWatch({
         control,
         name: "bunkoban"
+    });
+    const selectedSaga = useWatch({
+        control,
+        name: "saga"
     });
 
 
@@ -18,7 +27,7 @@ const SagaSelect = ({ register, setValue, sagas, control }: {sagas: string[]} & 
     useEffect(() => {
         if (bunkoban) {
             setValue(
-                "saga", "",
+                "saga", null,
                 {
                     shouldDirty: true,
                     shouldValidate: true
@@ -42,7 +51,7 @@ const SagaSelect = ({ register, setValue, sagas, control }: {sagas: string[]} & 
                 <option value="">
                     No saga selected
                 </option>
-                {sagas.map((saga) => (
+                {filterData.saga.map((saga) => (
                     <option key={`saga-select-${saga}`} value={saga}>
                         {saga}
                     </option>
@@ -52,4 +61,4 @@ const SagaSelect = ({ register, setValue, sagas, control }: {sagas: string[]} & 
     )
 }
 
-export default SagaSelect;
+export default SagaSelection;

@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { FormType, FilterParams } from "../../pages/filter/types";
+import type { ResponseResultType, ResponseVolumeChaptersType } from "../../pages/filter/types";
+import type { ChapterData } from "../../pages/@edition/types";
 
 
 
@@ -8,13 +9,19 @@ const URL = import.meta.env.PUBLIC_ENV__BACKEND_URL
 export const filterApi = createApi({
     reducerPath: "filterApi",
     baseQuery: fetchBaseQuery({
-        baseUrl: `api/v1/filter`,
+        baseUrl: `${URL}/v1/filter`,
         credentials: "include",
     }),
     endpoints: (builder) => ({
-        getFilterResults: builder.query<void, FilterParams>({
-            query: ({tab, queryString}) => ({
-                url: `/${tab}?${queryString}`,
+        getFilterResults: builder.query<ResponseResultType, string>({
+            query: ( queryString ) => ({
+                url: `/query${queryString}`,
+                method: "GET"
+            })
+        }),
+        getVolumeChapters: builder.query<ResponseVolumeChaptersType, number>({
+            query: (volume) => ({
+                url: `/volume/${volume}`,
                 method: "GET"
             })
         })
@@ -23,5 +30,7 @@ export const filterApi = createApi({
 
 
 export const { 
-    useLazyGetFilterResultsQuery
+    useGetFilterResultsQuery,
+    useLazyGetFilterResultsQuery,
+    useLazyGetVolumeChaptersQuery
  } = filterApi

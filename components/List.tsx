@@ -3,17 +3,19 @@ import type { customPageContext } from "../pages/+onCreatePageContext";
 import type { VolumeData } from "../pages/@edition/types";
 import { navigate } from "vike/client/router";
 
+interface ListProps {
+    volumes: VolumeData[]
+    loading: boolean
+    clickedChapter: number
+    setClickedChapter: Function
+}
+
 const List = ({
     volumes,
     loading,
     clickedChapter,
     setClickedChapter
-}: {
-    volumes: VolumeData[],
-    loading: boolean,
-    clickedChapter: number,
-    setClickedChapter: Function
-}) => {
+}: ListProps ) => {
 
 
     return (

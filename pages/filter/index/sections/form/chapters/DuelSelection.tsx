@@ -2,10 +2,12 @@
 import { useState } from "react";
 import { PlusIcon, XMarkIcon } from "@heroicons/react/24/solid";
 import { useWatch } from "react-hook-form";
+import { usePageContext } from "vike-react/usePageContext";
 // types
-import { CommonProps } from "../../+Page";
+import type { CommonProps } from "../FormBase";
+import type { DataFilterResponse } from "../../../../types";
 
-const SelectedDuelsList = ({ duels, setValue }: {duels: string[] | null} & Pick<CommonProps, "setValue">) => {
+const SelectedDuelsList = ({ duels, setValue }: { duels: string[] } & Pick<CommonProps, "setValue">) => {
 
     const handleRemoveDuel = (duel: string) => {
         setValue(
@@ -15,12 +17,13 @@ const SelectedDuelsList = ({ duels, setValue }: {duels: string[] | null} & Pick<
                 shouldDirty: true,
                 shouldValidate: true
             }
-        );
-    };
+        )
+    }
+
 
     return (
         <div className="mb-5">
-            {duels?.map((duel, index) => {
+            {duels.map((duel, index) => {
                 return (
                     <div
                         onClick={() => handleRemoveDuel(duel)}
@@ -37,13 +40,14 @@ const SelectedDuelsList = ({ duels, setValue }: {duels: string[] | null} & Pick<
     )
 };
 
-const DuelSelect = ({ duels, control, setValue }: {duels: string[]} & Pick<CommonProps, "control" | "setValue">) => {
+const DuelSelection = ({ control, setValue }: Pick<CommonProps, "control" | "setValue">) => {
     const [autocompleteInput, setAutocompleteInput] = useState("")
+    const { data } = usePageContext()
+    const { filterData } = data as DataFilterResponse
 
     const selectedDuelsList = useWatch({
         control,
-        name: "duel",
-        defaultValue: []
+        name: "duel"
     });
 
 
@@ -71,7 +75,7 @@ const DuelSelect = ({ duels, control, setValue }: {duels: string[]} & Pick<Commo
 
     return (
         <>
-            <SelectedDuelsList duels={selectedDuelsList} setValue={setValue} />
+            <SelectedDuelsList duels={selectedDuelsList ?? []} setValue={setValue} />
             <input
                 onPaste={(e) => { e.preventDefault() }}
                 value={autocompleteInput}
@@ -80,7 +84,7 @@ const DuelSelect = ({ duels, control, setValue }: {duels: string[]} & Pick<Commo
                 placeholder="Type character names"
                 className="input bg-transparent w-full border-white" />
             <div className="w-full mt-3 mb-1 rounded-sm bg-yamier">
-                {duels.map((duel, index) => {
+                {filterData.duel.map((duel, index) => {
 
                     const inputMatchesDuel = handleAutocomplete(duel)
                     const isDuelSelected = selectedDuelsList?.includes(duel)
@@ -105,4 +109,4 @@ const DuelSelect = ({ duels, control, setValue }: {duels: string[]} & Pick<Commo
 }
 
 
-export default DuelSelect;
+export default DuelSelection;

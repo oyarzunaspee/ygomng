@@ -1,12 +1,12 @@
-import { CommonProps } from "../../+Page";
 import { useWatch } from "react-hook-form";
+import type { CommonProps } from "../FormBase";
 
-const EditionSelect = ({ setValue, control }: Pick<CommonProps, "setValue" | "control">) => {
+const EditionSelection = ({ setValue, control }: Pick<CommonProps, "setValue" | "control">) => {
 
     const bunkoban = useWatch({
         control,
         name: "bunkoban"
-    });
+    })
 
     const handleSelectEdition = (edition: string) => {
         setValue("bunkoban", edition === "bunkoban", {
@@ -15,7 +15,9 @@ const EditionSelect = ({ setValue, control }: Pick<CommonProps, "setValue" | "co
         })
     }
 
-
+    const checkedCondition = (edition: string) => {
+        return (edition === "original" && !bunkoban) || (edition === "bunkoban" && bunkoban) ? true : false
+    }
     return (
         <div className="flex justify-around text-sm">
             {["original", "bunkoban"].map((edition) => {
@@ -24,10 +26,13 @@ const EditionSelect = ({ setValue, control }: Pick<CommonProps, "setValue" | "co
                         <input
                             type="radio"
                             onChange={() => handleSelectEdition(edition)}
-                            checked={(edition === "original" && !bunkoban) || (edition === "bunkoban" && bunkoban) ? true : false }
+                            checked={checkedCondition(edition)}
                             value={edition}
                             className="radio" />
-                        {edition[0].toUpperCase() + edition.slice(1)}
+                        <span className="capitalize">
+                            {edition}
+
+                        </span>
                     </label>
                 )
             })}
@@ -35,4 +40,4 @@ const EditionSelect = ({ setValue, control }: Pick<CommonProps, "setValue" | "co
     )
 }
 
-export default EditionSelect;
+export default EditionSelection;

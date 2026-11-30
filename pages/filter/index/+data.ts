@@ -1,18 +1,16 @@
 export { data };
 export type Data = Awaited<ReturnType<typeof data>>
 import { render } from "vike/abort";
-
-import type { customPageContext } from "../../+onCreatePageContext";
 import type { FilterResponse, FilterType } from "../types";
 import filterData from "../filterData";
 
-async function data(pageContext: customPageContext) {
+async function data() {
 
   const dataUrl = `${import.meta.env.PUBLIC_ENV__BACKEND_URL}/v1/filter`
 
   let filterRes: FilterResponse
   try {
-    const response = await fetch(dataUrl, pageContext.cookieHeader)
+    const response = await fetch(dataUrl)
     filterRes = (await response.json()) as FilterResponse
 
     if (response.status == 200) {

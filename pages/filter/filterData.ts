@@ -6,8 +6,7 @@ const filterData = (fetchedData: FilterType) => {
 
     const FilterData = {
         ...fetchedData,
-        tabList: ["volumes", "chapters", "pages"],
-        tabFields: {
+        tabData: {
           volumes: ["bunkoban", "saga"],
           chapters: ["arc", "duel", "characters"],
           pages: ["page_filter"]

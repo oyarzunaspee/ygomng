@@ -32,6 +32,19 @@ export type FilterType = {
   page: PageFilters[];
 }
 
+export type DataFilterType = FilterType & {
+  tabData: {"volumes": string[], "chapters": string[], "pages": string[]};
+  characterList: string[];
+  pageFilterList: string[];
+  editionExcludedPageFilters: {"bunkoban": string[], "original": string[]}
+}
+
+export type DataFilterResponse = {
+  status: number;
+  filterData: DataFilterType;
+
+}
+
 export type FilterResponse = {
   status: number;
   filters: FilterType;
@@ -46,23 +59,28 @@ export type FormType = {
   page_filter: string | null;
 }
 
-export type FilterParams = {
-  tab: string,
-  queryString: string
-}
-
 export type ResultType = | { results: Partial<VolumeData>[] } | { results: Partial<ChapterData>[] } | { results: Partial<PageData>[] }
 
-// export type ResultType = 
-//   | {
-//     tab: "volumes";
-//     results: Partial<VolumeData>[];
-//   }
-//   | {
-//     tab: "chapters";
-//     results: Partial<ChapterData>[];
-//   }
-//   | {
-//     tab: "pages";
-//     results: Partial<PageData>[];
-//   };
+export type ResponseResultType = ResultType & {
+  status: number;
+}
+
+export type ResponseVolumeChaptersType = {
+  status: number;
+  chapters: ChapterData[];
+}
+
+export type PageFilterData = {
+  number: number;
+  link: string;
+  volume_counter: number;
+  volume_title: string;
+  chapter_number: number;
+  chapter_title: string;
+}
+
+export type FiltersByTab = {
+  volumes: string
+  chapters: string
+  pages: string
+}

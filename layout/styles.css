@@ -62,3 +62,7 @@
 .loading {
   @apply text-link;
 }
+
+.checkbox {
+  @apply text-link;
+}

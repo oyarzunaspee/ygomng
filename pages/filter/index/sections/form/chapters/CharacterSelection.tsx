@@ -1,22 +1,22 @@
 // external libraries
 import { useState } from "react";
-import { ArrowTurnDownRightIcon } from "@heroicons/react/24/solid";
 import { useWatch } from "react-hook-form";
+import { ArrowTurnDownRightIcon } from "@heroicons/react/24/solid";
+import { usePageContext } from "vike-react/usePageContext";
 // types
-import type {
-    GroupType,
-    CharacterType,
-} from "../../../types";
+import type { CommonProps } from "../FormBase";
+import type { DataFilterResponse, CharacterType } from "../../../../types";
 
-import { CommonProps } from "../../+Page";
-
-const CharacterSelect = ({ groups, control, setValue, register }: { groups: GroupType[] } & Omit<CommonProps, "getValues">) => {
+const CharacterSelection = ({ control, setValue, register }: Omit<CommonProps, "getValues">) => {
     const [engNames, setEngNames] = useState(false)
+    const { data } = usePageContext()
+    const { filterData } = data as DataFilterResponse
 
     const selectedChars = useWatch({
         control,
         name: "characters"
-    });
+    })
+
 
     const handleSelectCharacter = (character: CharacterType | null, mainChoice: boolean) => {
         if (character === null) return;
@@ -50,7 +50,7 @@ const CharacterSelect = ({ groups, control, setValue, register }: { groups: Grou
 
     // get object of alt character
     const getAltCharacter = (alt: string) => {
-        return groups.flatMap(g => g.characters).find(c => c.short === alt)
+        return filterData.groups.flatMap(g => g.characters).find(c => c.short === alt)
     }
 
     return (
@@ -66,12 +66,12 @@ const CharacterSelect = ({ groups, control, setValue, register }: { groups: Grou
                         }}
                         checked={engNames}
                         type="checkbox"
-                        className="toggle toggle-xs checked:text-link" />
+                        className="toggle text-white opacity-75 checked:opacity-100 checked:bg-link toggle-xs" />
                 </label>
             </div>
-            {groups.map((group, index) => {
+            {filterData.groups.map((group, index) => {
                 return (
-                    <div key={`group-${index}`} className="mt-3">
+                    <div key={`character-selection-group-${index}`} className="mt-3">
                         <span className="font-bold">
                             {group.group}
                         </span>
@@ -109,6 +109,7 @@ const CharacterSelect = ({ groups, control, setValue, register }: { groups: Grou
                                                 </span>
                                                 <input
                                                     checked={selectedChars.includes(char.alt)}
+                                                    value={char.alt}
                                                     onChange={() => handleSelectCharacter(altCharacter ?? null, false)}
                                                     type="checkbox" className="checkbox checkbox-sm border-link" />
                                             </div>
@@ -124,4 +125,4 @@ const CharacterSelect = ({ groups, control, setValue, register }: { groups: Grou
     )
 }
 
-export default CharacterSelect;
+export default CharacterSelection;

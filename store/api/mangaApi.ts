@@ -16,7 +16,7 @@ const URL = import.meta.env.PUBLIC_ENV__BACKEND_URL
 export const mangaApi = createApi({
     reducerPath: "mangaApi",
     baseQuery: fetchBaseQuery({
-        baseUrl: `api/v1/manga`,
+        baseUrl: `${URL}/v1/manga`,
         credentials: "include",
     }),
     endpoints: (builder) => ({
