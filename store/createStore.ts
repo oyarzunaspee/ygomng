@@ -6,7 +6,7 @@ import jumpToChapterSlice from "./slices/jumpToChapter";
 import pageMenuSlice from "./slices/pageMenu";
 import maxNextChapterSlice from "./slices/maxNextChapter";
 import currentOpenFilterTabSlice from "./slices/currentOpenFilterTab";
-import screenAdjustPageSlice from "./slices/screenAdjustPage";
+import isScreenAdjustedSlice from "./slices/isScreenAdjusted";
 import cachedFiltersByTabSlice from "./slices/cachedFiltersByTab";
 import requestedQueriesPresentSlice from "./slices/requestedQueriesPresent";
 import type { TabType } from "../pages/filter/types";
@@ -24,7 +24,7 @@ const reducer = combineReducers({
   jumpToChapter: jumpToChapterSlice,
   maxNextChapter: maxNextChapterSlice,
   currentOpenFilterTab: currentOpenFilterTabSlice,
-  screenAdjustPage: screenAdjustPageSlice,
+  isScreenAdjusted: isScreenAdjustedSlice,
   cachedFiltersByTab: cachedFiltersByTabSlice,
   requestedQueriesPresent: requestedQueriesPresentSlice
 })

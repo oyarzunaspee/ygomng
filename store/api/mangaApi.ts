@@ -11,7 +11,8 @@ type ChapterParams = VolumeParams & {
     chap_num: number;
 }
 
-const URL = import.meta.env.PUBLIC_ENV__BACKEND_URL
+// const URL = import.meta.env.PUBLIC_ENV__BACKEND_URL
+const URL = "api"
 
 export const mangaApi = createApi({
     reducerPath: "mangaApi",

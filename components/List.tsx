@@ -4,8 +4,6 @@ import { navigate } from "vike/client/router";
 // types
 import type { VolumeData } from "../pages/@edition/types";
 import type { customPageContext } from "../pages/+onCreatePageContext";
-import type { VolumeData } from "../pages/@edition/types";
-import { navigate } from "vike/client/router";
 
 interface ListProps {
     volumes: VolumeData[]
@@ -14,12 +12,6 @@ interface ListProps {
     setClickedChapter: Function
 }
 
-const List = ({
-    volumes,
-    loading,
-    clickedChapter,
-    setClickedChapter
-}: ListProps ) => {
 
 const List = ({ volumes, props}: { volumes: VolumeData[], props: ListProps }) => {
 

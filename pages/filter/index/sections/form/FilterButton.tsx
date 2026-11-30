@@ -56,7 +56,7 @@ const FilterButton = ({ errors, handleSubmit, reset }: FilterButtonProps) => {
                     break
             }
 
-            const tabIncludesField = validFieldsPerTab.includes(field)
+            const tabIncludesField = (validFieldsPerTab ?? []).includes(field)
 
             if (Array.isArray(data[field]) && tabIncludesField) {
                 data[field].map(item => {

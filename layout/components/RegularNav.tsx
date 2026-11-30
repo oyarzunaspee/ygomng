@@ -36,7 +36,7 @@ const RegularNav = () => {
     ]
     const scroll = useScrollVisibility()
     return (
-        <div className="flex fixed bottom-0 md:bottom-5 w-full justify-center">
+        <nav className="flex fixed bottom-0 md:bottom-5 w-full justify-center">
             <div className={`md:basis-1/2 lg:basis-1/3 w-full 
         ${fullView && (scroll ? "opacity-100" : "opacity-0")}
         transition-opacity ease-in-out duration-500`}>

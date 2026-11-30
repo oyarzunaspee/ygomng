@@ -4,7 +4,8 @@ import type { ChapterData } from "../../pages/@edition/types";
 
 
 
-const URL = import.meta.env.PUBLIC_ENV__BACKEND_URL
+// const URL = import.meta.env.PUBLIC_ENV__BACKEND_URL
+const URL = "api"
 
 export const filterApi = createApi({
     reducerPath: "filterApi",

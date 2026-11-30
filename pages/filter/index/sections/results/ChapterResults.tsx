@@ -6,6 +6,8 @@ import {
 } from "react";
 // internal hooks
 import { getLoading, subscribe } from "../../../../../hooks/loadingState";
+// redux
+import { useAppSelector } from "../../../../../store/hooks";
 // types
 import type { ChapterData } from "../../../../@edition/types";
 
