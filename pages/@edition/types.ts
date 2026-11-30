@@ -6,8 +6,11 @@ export type ChapterData = {
 
 export type VolumeData = {
     counter: number;
+    number: number;
     title: string;
     cover: string;
+    trans: string;
+    jpn: string;
     chapters: ChapterData[];
 }
 

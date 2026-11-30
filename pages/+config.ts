@@ -9,7 +9,7 @@ export default {
   description: "prideship real",
   extends: [vikeReact, vikeReactRedux],
   redirects: {
-    "/": "/original",
+    "/": "/original"
   },
   prerender: false
 } satisfies Config;

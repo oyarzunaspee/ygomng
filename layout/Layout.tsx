@@ -11,8 +11,8 @@ import Content from "./components/Content";
 import Splash from "../components/Splash";
 
 
-export default function Layout({ children }: { children: ReactNode }) {
-    const { urlParsed, abortStatusCode, fullView } = usePageContext() as customPageContext
+export default function Layout({ children }: { children: React.ReactNode }) {
+    const { urlParsed, abortStatusCode, fullView, isErrorPage } = usePageContext() as customPageContext
 
     const regex = /^\/(original|bunkoban)\/chapter\/\d{1,3}$/i
 
@@ -30,10 +30,10 @@ export default function Layout({ children }: { children: ReactNode }) {
                     {children}
                 </Content>
 
-                {isChapterPage &&
+                {urlParsed.pathnameOriginal.match(regex) &&
                     <PageNav />
                 }
-                {!isChapterPage &&
+                {!urlParsed.pathnameOriginal.match(regex) &&
                     <RegularNav />
                 }
 
