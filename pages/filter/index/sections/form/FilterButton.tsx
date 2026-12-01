@@ -3,6 +3,8 @@ import { UseFormReset } from "react-hook-form";
 import { usePageContext } from "vike-react/usePageContext";
 import { navigate } from "vike/client/router";
 import { MagnifyingGlassCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
+// internal hooks
+import { useMediaQuery } from "../../../../../hooks/mediaQuery";
 // redux
 import { useAppSelector, useAppDispatch } from "../../../../../store/hooks";
 import { updateCachedFilters, clearCachedFilters } from "../../../../../store/slices/cachedFiltersByTab";
@@ -27,6 +29,7 @@ const FilterButton = ({ errors, handleSubmit, reset }: FilterButtonProps) => {
     const dispatch = useAppDispatch()
     const currentOpenTab = useAppSelector(state => state.currentOpenFilterTab.value)
     const requestedQueriesPresent = useAppSelector(state => state.requestedQueriesPresent.value)
+    const isLG = useMediaQuery();
 
     const handleFilter = async (data: FormType) => {
 
@@ -88,22 +91,28 @@ const FilterButton = ({ errors, handleSubmit, reset }: FilterButtonProps) => {
 
     return (
         <div className="mt-10 mb-5 px-5">
-            <div className={`${requestedQueriesPresent ? "flex gap-2" : ""}`}>
+            <div className={`
+                ${(requestedQueriesPresent && !isLG) ? "text-sm" : "text-lg"}
+                ${requestedQueriesPresent ? "flex gap-2" : ""}`}>
                 <div className={`${requestedQueriesPresent ? "basis-1/2" : ""}`}>
                     <button
                         onClick={handleSubmit(handleFilter)}
-                        className="w-full text-yami shadow-sm cursor-pointer text-lg px-5 py-3 items-center justify-center rounded-md bg-link flex">
+                        className="w-full text-yami shadow-sm outline-link outline cursor-pointer px-5 py-3 items-center justify-center rounded-md bg-link flex">
                         Filter by {currentOpenTab}
-                        <MagnifyingGlassCircleIcon className="size-7 ml-2" />
+                        {(isLG || (!isLG && !requestedQueriesPresent)) &&
+                            <MagnifyingGlassCircleIcon className="ml-2 size-7" />
+                        }
                     </button>
                 </div>
                 {requestedQueriesPresent &&
                     <div className="basis-1/2">
                         <button
                             onClick={handleClearFilters}
-                            className="w-full text-link border-link border shadow-sm cursor-pointer text-lg px-5 py-3 items-center justify-center rounded-md bg-transpaent flex">
+                            className="w-full text-link outline-link outline shadow-sm cursor-pointer px-5 py-3 items-center justify-center rounded-md bg-transpaent flex">
                             Clear filters
-                            <XCircleIcon className="size-7 ml-2" />
+                            {(isLG || (!isLG && !requestedQueriesPresent)) &&
+                                <XCircleIcon className="size-7 ml-2" />
+                            }
                         </button>
                     </div>
 
