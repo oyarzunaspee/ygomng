@@ -11,13 +11,11 @@ const buildSchema = (filterData: DataFilterType) => {
             .transform((value, originalValue) => {
 
                 return value === "" ? null : value
-            }).test(
-                "mismatch",
-                "Saga not available for Bunkoban edition",
-                (value, context) => {
-                    return value === null ? !context.parent.bunkoban : true
-                }
-            ),
+            }).when(["bunkoban"], {
+                is: true, 
+                then: (saga) => saga.transform(() => null),
+                otherwise: (saga) => saga,
+            }),
         arc: yup.array().of(yup.number().max(filterData.arc.length).defined()).nullable().defined().default(null)
             .transform((value, originalValue) => {
                 return Array.isArray(value) ? value.map((val: string) => parseInt(val)) : null
