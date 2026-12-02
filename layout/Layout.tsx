@@ -26,14 +26,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         <Splash classes="h-40" />
                     </div>
                 }
-                <Content>
+                <Content isChapterPage={isChapterPage}>
                     {children}
                 </Content>
 
-                {urlParsed.pathnameOriginal.match(regex) &&
+                {isChapterPage &&
                     <PageNav />
                 }
-                {!urlParsed.pathnameOriginal.match(regex) &&
+                {!isChapterPage &&
                     <RegularNav />
                 }
 
