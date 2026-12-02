@@ -44,7 +44,7 @@ export default function Page() {
 
   return (
     <div className="md:flex justify-center">
-      <div className="lg:basis-1/2 md:basis-7/9">
+      <div className="lg:basis-1/2 md:basis-7/9 mb-30">
         <Switch
           listing={listing}
           setListing={setListing}
