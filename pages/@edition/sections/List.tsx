@@ -8,11 +8,11 @@ import type { customPageContext } from "../../+onCreatePageContext";
 interface ListProps {
     loading: boolean
     clickedChapter: number
-    setClickedChapter: Function
+    setClickedChapter: React.Dispatch<React.SetStateAction<number>>
 }
 
 
-const List = ({ volumes, props}: { volumes: VolumeData[], props: ListProps }) => {
+const List = ({ volumes, loading, clickedChapter, setClickedChapter}: { volumes: VolumeData[]} & ListProps ) => {
 
     return (
         <>
@@ -22,7 +22,9 @@ const List = ({ volumes, props}: { volumes: VolumeData[], props: ListProps }) =>
                         <ListItem
                             key={`volume-list-${vol.counter}`}
                             volume={vol}
-                            props={props}
+                            loading={loading}
+                            clickedChapter={clickedChapter}
+                            setClickedChapter={setClickedChapter}
                         />
                     )
                 })}
@@ -31,7 +33,7 @@ const List = ({ volumes, props}: { volumes: VolumeData[], props: ListProps }) =>
     )
 }
 
-const ListItem = ({ volume, props }: {volume: VolumeData, props: ListProps }) => {
+const ListItem = ({ volume, loading, clickedChapter, setClickedChapter }: {volume: VolumeData} & ListProps) => {
     const { urlParsed, bunkoban } = usePageContext() as customPageContext
 
     return (
@@ -49,7 +51,7 @@ const ListItem = ({ volume, props }: {volume: VolumeData, props: ListProps }) =>
                         return (
                             <li
                                 onClick={() => {
-                                    props.setClickedChapter(chap.number)
+                                    setClickedChapter(chap.number)
                                     navigate(chapterUrl)
                                 }}
                                 key={`chapter-list-${chap.number}`}
@@ -58,7 +60,7 @@ const ListItem = ({ volume, props }: {volume: VolumeData, props: ListProps }) =>
                                     {chap.number}.
                                     {` ${bunkoban ? chap.jpn : chap.title}`}
                                 </span>
-                                {props.loading && props.clickedChapter === chap.number &&
+                                {loading && clickedChapter === chap.number &&
                                     <span className="loading loading-spinner loading-xs"></span>
                                 }
                             </li>

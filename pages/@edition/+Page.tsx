@@ -39,13 +39,6 @@ export default function Page() {
 
   const { volumes } = useData<Data>()
 
-  const props = {
-    loading: loading,
-    clickedChapter: clickedChapter,
-    setClickedChapter: setClickedChapter
-  }
-
-
   return (
     <div className="md:flex justify-center">
       <div className="lg:basis-1/2 md:basis-7/9 mb-30">
