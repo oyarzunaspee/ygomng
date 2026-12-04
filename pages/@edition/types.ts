@@ -31,3 +31,13 @@ export type ChapterResponse = {
     pages: PageData[];
     next_limit: number;
 }
+
+export type CoverData = {
+    volume: number;
+    link: string;
+}
+
+export type CoverResponse = {
+    status: number;
+    covers: CoverData[];
+}

@@ -2,8 +2,8 @@
 import { usePageContext } from "vike-react/usePageContext";
 import { navigate } from "vike/client/router";
 // types
-import type { VolumeData } from "../pages/@edition/types";
-import type { customPageContext } from "../pages/+onCreatePageContext";
+import type { VolumeData } from "../types";
+import type { customPageContext } from "../../+onCreatePageContext";
 
 interface ListProps {
     loading: boolean

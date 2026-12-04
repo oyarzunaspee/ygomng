@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { VolumeResponse } from "../../pages/@edition/types";
+import type { VolumeResponse, CoverResponse } from "../../pages/@edition/types";
 import type { ComparisonResponse } from "../../pages/@edition/chapter/@chapter/types";
 import type { ChapterResponse } from "../../pages/@edition/types";
 
@@ -26,6 +26,12 @@ export const mangaApi = createApi({
                 method: "GET"
             })
         }),
+        getVolumeCovers: builder.query<CoverResponse, VolumeParams>({
+            query: ({ bunkoban }) => ({
+                url: `covers/?bunkoban=${bunkoban}`,
+                method: "GET"
+            })
+        }),
         getChapter: builder.query<ChapterResponse, VolumeParams & ChapterParams>({
             query: ({ bunkoban, chap_num }) => ({
                 url: `/${chap_num}/pages?bunkoban=${bunkoban}`,
@@ -44,6 +50,7 @@ export const mangaApi = createApi({
 
 export const { 
     useLazyGetVolumesQuery,
+    useGetVolumeCoversQuery,
     useGetChapterQuery,
     useLazyGetComparePagesQuery
  } = mangaApi
