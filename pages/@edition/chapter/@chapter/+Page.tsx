@@ -1,187 +1,113 @@
 // external libraries
 import { usePageContext } from "vike-react/usePageContext";
-import { useEffect, useState, useRef } from "react";
-import {
-    closeCompare,
-    updateFetching,
-    closeScreen
-} from "../../../../store/slices/pageMenu";
-import { useData } from "vike-react/useData";
+import { useEffect } from "react";
+import { ArrowPathIcon } from "@heroicons/react/24/outline";
 // redux
-import { useAppSelector, useAppDispatch } from "../../../../store/hooks";
-import { useLazyGetComparePagesQuery } from "../../../../store/api/mangaApi";
+import { useAppDispatch } from "../../../../store/hooks";
 import { setLastChapter } from "../../../../store/slices/maxNextChapter";
 import { toggleJumpTo } from "../../../../store/slices/jumpToChapter";
+import { useGetChapterQuery } from "../../../../store/api/mangaApi";
 // internal hooks
-import { getLoading, subscribe } from "../../../../hooks/loadingState";
 import { useMediaQuery } from "../../../../hooks/mediaQuery";
-// custom
-import {
-    Comparison,
-    ComparisonHandle,
-    ComparisonItem,
-} from "../../../../components/shadcn/components/ui/comparison";
 // types
 import type { customPageContext } from "../../../+onCreatePageContext";
-import type { ComparisonResponse, PageData } from "./types";
 // components
 import ScalePage from "./sections/ScalePage";
 import NavMenu from "./sections/NavMenu";
 import ProgressBar from "./sections/ProgressBar";
+import PageList from "./sections/PageList";
+import Splash from "../../../../components/Splash";
+import donPNG from "../../../../assets/don.png";
 
-import type { Data } from "./+data";
+// import type { Data } from "./+data";
 
 
 export default function Page() {
-    const dispatch = useAppDispatch()
-    const isLG = useMediaQuery();
-
-    const [loading, setLoadingState] = useState(getLoading())
-    const [expandedDoublePages, setExpandedDoublePages] = useState(false)
-
-    const clickedDoublePage = useRef<HTMLDivElement | null>(null);
-
-    const handleClickDoublePage = (e: React.MouseEvent<HTMLDivElement>, double: boolean) => {
-        if (double) {
-            clickedDoublePage.current = e.currentTarget;
-            setExpandedDoublePages(!expandedDoublePages)
-            clickedDoublePage.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-    };
-
-
-    const { pages, maxNext } = useData<Data>()
-
-    const comparePages = useAppSelector((state) => state.pageMenu.value.compare)
-    const screenAdjustPage = useAppSelector((state) => state.isScreenAdjusted.value)
-
-    const [comparePagesList, setComparePagesList] = useState<ComparisonResponse | null>(null)
-
+    // vike
     const { bunkoban, currentChapter } = usePageContext() as customPageContext
 
+
+    // hooks
+    const isLG = useMediaQuery();
+
+    // redux
+    const dispatch = useAppDispatch()
+    const { currentData, isSuccess, isFetching, isError, refetch } = useGetChapterQuery({
+        bunkoban: bunkoban,
+        chap_num: currentChapter
+    },
+        {
+            refetchOnMountOrArgChange: true
+        }
+    )
+
+    // reset jumpto menu, previous chapter
     useEffect(() => {
         dispatch(toggleJumpTo(false))
-        dispatch(setLastChapter(maxNext))
-        return subscribe(setLoadingState)
     }, [])
 
-
     useEffect(() => {
-        dispatch(closeCompare())
-        setComparePagesList(null)
-    }, [currentChapter])
-
-
-    const [trigger, result] = useLazyGetComparePagesQuery();
-
-
-    useEffect(() => {
-        dispatch(updateFetching(result.isFetching))
-    }, [result.isLoading])
-
-    useEffect(() => {
-        if (comparePages) {
-            trigger({ bunkoban: bunkoban, chap_num: currentChapter })
+        if (isSuccess && currentData) {
+            dispatch(setLastChapter(currentData?.next_limit))
         }
-    }, [comparePages])
+    }, [currentData])
 
-    useEffect(() => {
-        dispatch(closeScreen())
-        setComparePagesList(result.data)
-    }, [result.data])
-
+    const handleError = () => {
+        refetch()
+    }
 
 
-    // for double pages
-    let i = 1
-    let j = 0
+
     return (
         <>
             {isLG &&
                 <ScalePage />
             }
+
             <NavMenu />
+
             <ProgressBar />
-            <div className={`bg-white md:bg-yamier flex flex-wrap md:justify-center md:items-center 
-                `}>
-                {pages.map((page: PageData) => {
 
-                    if (!comparePages || !comparePagesList || (comparePages && comparePagesList && !page.content)) {
-                        // for double pages, place second page before first page to accomodate japanese reading order
-                        page.double ? i = -i : Math.abs(i)
-                        const order = page.double ? page.number - i : page.number
-                        const isLeftDoublePage = page.double && i == 1
-                        const isRightDoublePage = page.double && i == -1
-                        return (
-                            <div
-                                onClick={(e) => handleClickDoublePage(e, page.double)}
-                                key={`page-list-${page.number}`}
-                                style={{ order: order }}
-                                className={`
-                                ${page.double ? "cursor-pointer" : ""}
-                                ${result.isFetching || loading ? "blur-sm" : ""}
-                                ${!expandedDoublePages && page.double ? "basis-1/2" : "basis-full justify-center flex"}
-                                ${!expandedDoublePages && isLeftDoublePage ? "justify-end flex" : ""}
-                                ${!expandedDoublePages && isRightDoublePage ? "justify-start flex" : ""}
-                                `}>
-                                <img
+            {isError &&
+                <div className="h-screen w-full justify-center flex">
+                    <div
+                        onClick={handleError}
+                        className="self-center cursor-pointer">
+                        <img src={donPNG} alt="error" className="self-center w-50" />
+                        <div className="text-center text-link mt-3">
+                            ¡ error !
+                        </div>
+                        <div className="text-center text-xl text-link p-3">
+                            retry
+                            <ArrowPathIcon className="size-5 inline ml-2" />
+                        </div>
+                    </div>
 
-                                    className={`
-                                    ${isLG && screenAdjustPage ? "h-screen" : ""}
-                                    
-                                    border-b-2 border-dotted border-link
-                                `} src={page.link} />
-                            </div>
-                        )
-                    } else if (comparePages && page.content && (comparePagesList && comparePagesList.pages && page.content)) {
-                        j++
-                        return (
-                            <>
-
-                                <PageComparison key={`page-viewer-${page.number}`} page={page} comparePages={comparePagesList.pages} i={j} />
-
-                            </>
-
-                        )
-                    }
-                })}
-            </div>
-        </>
-    )
-}
-
-const PageComparison = ({ page, comparePages, i }: { page: PageData, comparePages?: Partial<PageData>[], i: number }) => {
-
-    const isLG = useMediaQuery();
-    const screenAdjustPage = useAppSelector((state) => state.isScreenAdjusted.value)
-
-
-    return (
-
-        <div className="basis-full" style={{ order: page.number }} >
-            <div className="lg:flex justify-center">
-                <div className={`lg:basis-1/2 ${isLG && screenAdjustPage ? "" : "bg-white"}`}>
-                    <Comparison className={`${isLG && screenAdjustPage ? "aspect-4/5" : "aspect-2/3"}`}>
-                        <ComparisonItem position="start">
-                            <img
-                                className={`object-cover 
-                                ${isLG && screenAdjustPage ? "h-screen" : "size-full border-b-2 border-dotted border-link"}`}
-                                src={page.link}
-                            />
-                        </ComparisonItem>
-                        <ComparisonItem position="end">
-                            <img
-                                className={`object-cover 
-                                
-                                ${isLG && screenAdjustPage ? "h-screen" : "size-full border-b-2 border-dotted border-link"}`}
-                                src={comparePages ? comparePages[i - 1]?.link : ""}
-                            />
-                        </ComparisonItem>
-                        <ComparisonHandle />
-                    </Comparison>
                 </div>
-            </div>
-        </div>
+            }
 
+
+
+
+            {(currentData && currentData?.pages) ?
+                <PageList
+                    pages={currentData.pages ?? []}
+                    isFetching={isFetching}
+                />
+                :
+                <div className="h-screen w-full flex justify-center">
+                    <div className="w-full self-center ">
+                        <Splash classes="h-40 animate-pulse" />
+
+                        <div className="text-center graded bg-clip-text text-transparent italic animate-pulse tracking-widest font-mono">
+                            loading
+                        </div>
+
+
+                    </div>
+                </div>
+            }
+
+        </>
     )
 }

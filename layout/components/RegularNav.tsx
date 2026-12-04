@@ -5,13 +5,22 @@ import {
     HomeIcon,
     MagnifyingGlassCircleIcon
 } from "@heroicons/react/24/outline";
+import { navigate } from "vike/client/router";
+import { useState, useEffect } from "react";
 // internal hooks
 import { useScrollVisibility } from "../../hooks/scrollFade";
+import { getLoading, subscribe } from "../../hooks/loadingState";
 // types
 import type { customPageContext } from "../../pages/+onCreatePageContext";
 
 const RegularNav = () => {
     const { urlParsed, fullView, bunkoban } = usePageContext() as customPageContext
+    const [loading, setLoadingState] = useState(getLoading())
+    const [clickedTab, setClickedTab] = useState<string>()
+
+    useEffect(() => {
+        return subscribe(setLoadingState)
+    }, [])
 
 
     const tabs = [
@@ -35,6 +44,11 @@ const RegularNav = () => {
         }
     ]
     const scroll = useScrollVisibility()
+
+    const handleTabClick = (tabName: string) => {
+        setClickedTab(tabName)
+    }
+
     return (
         <nav className="flex fixed bottom-0 md:bottom-5 w-full justify-center">
             <div className={`md:basis-1/2 lg:basis-1/3 w-full 
@@ -46,6 +60,7 @@ const RegularNav = () => {
                             <a
                                 key={tab.name}
                                 href={tab.link}
+                                onClick={() => handleTabClick(tab.name)}
                                 className={`basis-1/3 z-10
                                 ${urlParsed.pathnameOriginal.startsWith(tab.link) ? "text-link" : ""}
                                 `}>
@@ -53,7 +68,11 @@ const RegularNav = () => {
 
                                     <button className={`cursor-pointer ${urlParsed.pathnameOriginal.startsWith(tab.link) ? "" : "opacity-75 hover:opacity-100"}`}>
                                         <div className="flex justify-center">
-                                            <tab.Icon className="size-[1.2em] mb-1" />
+                                            {loading && clickedTab === tab.name ?
+                                                <span className="loading loading-spinner loading-sm mb-1"></span>
+                                                :
+                                                <tab.Icon className="size-[1.2em] mb-1" />
+                                            }
                                         </div>
                                         <div className="flex justify-center">
                                             <span className="text-sm">

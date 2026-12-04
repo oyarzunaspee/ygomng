@@ -6,7 +6,6 @@ import type { VolumeData } from "../pages/@edition/types";
 import type { customPageContext } from "../pages/+onCreatePageContext";
 
 interface ListProps {
-    volumes: VolumeData[]
     loading: boolean
     clickedChapter: number
     setClickedChapter: Function
