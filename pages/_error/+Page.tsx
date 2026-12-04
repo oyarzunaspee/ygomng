@@ -1,69 +1,56 @@
 // external libraries
 import { usePageContext } from "vike-react/usePageContext";
-import { ArrowUturnLeftIcon, ArrowTopRightOnSquareIcon } from "@heroicons/react/24/solid";
+import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/solid";
 import { navigate } from "vike/client/router";
 // components
-import Splash from "../../components/Splash";
+import ErrorComponent from "../../components/Error";
 
 export default function Page() {
-  // const [isRedirecting, setIsRedirecting] = useState(false)
-  const { is404, abortStatusCode, isErrorPage } = usePageContext();
+  const { is404, abortStatusCode } = usePageContext();
 
-  // twitter login (deprecated)
-  // const handleLogin = () => {
-  //   setIsRedirecting(true)
-  //   window.location.href = `${import.meta.env.PUBLIC_ENV__BACKEND_URL}/v1/auth/twitter`;
-  // };
+  const extra = (
+    <a href="https://kbsta.straw.page" rel="noopener noreferrer" className="mt-5 underline-offset-5 underline text-link">
+      <span>
+        shoot me a message
+      </span>
+      <ArrowTopRightOnSquareIcon className="size-6 inline ml-2" />
+    </a>
+  )
+
+  let errorTitle;
+  let errorAction = "back home"
+
+  if (abortStatusCode === 401) {
+    errorTitle = "not available rn"
+  } else if (is404) {
+    errorTitle = "page not found"
+    errorAction = "go back"
+  } else if (abortStatusCode === 500) {
+    errorTitle = "something went wrong"
+  } else {
+    errorTitle = "idk let's pray"
+  }
+
+  const handleBackHome = () => {
+    if (is404 || abortStatusCode === 401) {
+      window.history.back()
+    } else {
+      navigate("/original")
+    }
+  }
+
 
 
   return (
     <>
-    <div className="flex flex-col h-screen text-white justify-center items-center">
+        <ErrorComponent
+          handleError={handleBackHome}
+          error={errorTitle}
+          action={errorAction}
+          back
+          extra={abortStatusCode === 500 ? extra : null}
+        />
 
-      <Splash classes="animate-bounce h-60" />
-        {abortStatusCode === 401 &&
-        <h1 className="text-[25px] my-2">
-          Not available rn
-        </h1>
-        }
-        {is404 &&
-        <>
-        <h1 className="text-[25px] my-2">
-          Page not found
-        </h1>
-        </>
-        }
-        {(abortStatusCode !== 401 && !is404) &&
-        <>
-        <h1 className="text-[25px] my-2">
-          Something went wrong
-        </h1>
-        <span className="opacity-75">
-          idk man let's pray
-        </span>
-        </>
-        }
-        {abortStatusCode !== 401 && (abortStatusCode != undefined && isErrorPage) &&
-        <div 
-        onClick={() => navigate("/")}
-        className="flex flex-col mt-5 p-5 items-center cursor-pointer hover:text-link">
-          <ArrowUturnLeftIcon className="size-6" />
-          <small>
-            back home
-          </small>
-        </div>
-        }
-        {abortStatusCode === undefined &&
-
-        <a href="https://kbsta.straw.page" rel="noopener noreferrer" className="mt-5 underline-offset-5 underline text-link">
-          <span>
-          shoot me a message
-          </span>
-          <ArrowTopRightOnSquareIcon className="size-6 inline ml-2" />
-        </a>
-        }
-
-    </div>
     </>
   );
 }

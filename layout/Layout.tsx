@@ -12,7 +12,7 @@ import Splash from "../components/Splash";
 
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-    const { urlParsed, abortStatusCode, fullView, isErrorPage } = usePageContext() as customPageContext
+    const { urlParsed, fullView, isErrorPage } = usePageContext() as customPageContext
 
     const regex = /^\/(original|bunkoban)\/chapter\/\d{1,3}$/i
 
@@ -21,7 +21,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     return (
         <>
             <div className="min-h-screen flex flex-col bg-yami">
-                {!fullView &&
+                {(!fullView && !isErrorPage) && 
                     <div className="pt-5">
                         <Splash classes="h-40" />
                     </div>

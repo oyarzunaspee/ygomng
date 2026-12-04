@@ -17,6 +17,7 @@ import NavMenu from "./sections/NavMenu";
 import ProgressBar from "./sections/ProgressBar";
 import PageList from "./sections/PageList";
 import Splash from "../../../../components/Splash";
+import ErrorComponent from "../../../../components/Error";
 import donPNG from "../../../../assets/don.png";
 
 // import type { Data } from "./+data";
@@ -69,21 +70,7 @@ export default function Page() {
             <ProgressBar />
 
             {isError &&
-                <div className="h-screen w-full justify-center flex">
-                    <div
-                        onClick={handleError}
-                        className="self-center cursor-pointer">
-                        <img src={donPNG} alt="error" className="self-center w-50" />
-                        <div className="text-center text-link mt-3">
-                            ¡ error !
-                        </div>
-                        <div className="text-center text-xl text-link p-3">
-                            retry
-                            <ArrowPathIcon className="size-5 inline ml-2" />
-                        </div>
-                    </div>
-
-                </div>
+                <ErrorComponent error="¡ error !" handleError={handleError} action={"retry"} />
             }
 
 
