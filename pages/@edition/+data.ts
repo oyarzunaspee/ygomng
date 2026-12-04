@@ -3,32 +3,30 @@ import { render } from "vike/abort";
 
 export type Data = Awaited<ReturnType<typeof data>>
 import type { customPageContext } from "../+onCreatePageContext";
-import type { VolumeData, VolumeResponse } from "./types";
+import type { VolumeResponse } from "./types";
 
 
 const URL = import.meta.env.PUBLIC_ENV__BACKEND_URL
 
 async function data(pageContext: customPageContext) {
-  const dataUrl = `${URL}/v1/manga?bunkoban=${pageContext.bunkoban}`;
-
-  const response = await fetch(dataUrl);
-  if (!response.ok) console.log(response)
-
-  if (response.status === 401) throw render(401);
-  if (!response.ok) throw render(500);
-
-  let volumeRes: VolumeResponse;
+  const dataUrl = `${URL}/v1/manga?bunkoban=${pageContext.bunkoban}`
+  let volumeRes: VolumeResponse
 
   try {
+
+    const response = await fetch(dataUrl);
     volumeRes = await response.json() as VolumeResponse;
-  } catch (err) {
-    // vercel authentication
-    if (err instanceof SyntaxError) {
-      throw render(401);
+
+    if (response.status == 200) {
+
+      return volumeRes
+    } else if (response.status == 401) {
+      throw render(401)
+    } else {
+      throw render(500)
     }
 
-    throw err;
+  } catch (err: any) {
+    throw render(err._pageContextAbort.abortStatusCode)
   }
-
-  return { volumes: volumeRes.volumes as VolumeData[] };
 }

@@ -2,7 +2,6 @@
 import {
     useState,
     useEffect,
-    MouseEventHandler,
     useRef
 } from "react";
 import { navigate } from "vike/client/router";
@@ -19,18 +18,24 @@ import type { VolumeData, VolumeResponse } from "../../../types";
 
 
 const JumpTo = () => {
-
+    // vike
     const { data } = usePageContext() as customPageContext
     const { volumes } = data as VolumeResponse
+
+    // hooks
     const isLG = useMediaQuery();
 
+    // redux
     const isOpen = useAppSelector((state) => state.jumpToChapter.value)
 
-    const JumpToComponent = isLG ? Desktop : Mobile
 
     return (
         <div className="z-90">
-            <JumpToComponent isOpen={isOpen} volumes={volumes} />
+            {isLG ?
+                <Desktop isOpen={isOpen} volumes={volumes} />
+                :
+                <Mobile isOpen={isOpen} volumes={volumes} />
+            }
         </div>
     )
 
@@ -38,13 +43,16 @@ const JumpTo = () => {
 
 
 const Mobile = ({ isOpen, volumes }: { isOpen: boolean, volumes?: VolumeData[] }) => {
+    // vike
     const { bunkoban, currentChapter } = usePageContext() as customPageContext
+
+    // states
     const [selectedChapter, setSelectedChapter] = useState(currentChapter);
 
     const handleSelectChapter = (chapterNumber: string | number) => {
         setSelectedChapter(Number(chapterNumber))
     }
-    
+
     const handleGoToChapter = () => {
         const url = `/${bunkoban ? "bunkoban" : "original"}/chapter/${selectedChapter}`
         navigate(url)
@@ -88,11 +96,15 @@ const Mobile = ({ isOpen, volumes }: { isOpen: boolean, volumes?: VolumeData[] }
 }
 
 const Desktop = ({ isOpen, volumes }: { isOpen: boolean, volumes?: VolumeData[] }) => {
+    // vike
     const { bunkoban, currentChapter } = usePageContext() as customPageContext
 
-    const url = `${bunkoban ? "bunkoban" : "original"}/chapter`
-    const dispatch = useAppDispatch()
+    // hooks
     const ref = useRef<HTMLDivElement>(null);
+
+    // redux
+    const dispatch = useAppDispatch()
+
     useEffect(() => {
         if (ref.current) {
             ref.current.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -118,6 +130,7 @@ const Desktop = ({ isOpen, volumes }: { isOpen: boolean, volumes?: VolumeData[] 
                                 </span>
                                 <ul>
                                     {vol.chapters.map((chap) => {
+                                        const url = `${bunkoban ? "bunkoban" : "original"}/chapter/${chap.number}`
                                         return (
                                             <li key={`desktop-jump-to-${chap.number}`} >
                                                 {currentChapter === chap.number ?
@@ -126,7 +139,7 @@ const Desktop = ({ isOpen, volumes }: { isOpen: boolean, volumes?: VolumeData[] 
                                                         {chap.number}. {chap.title}
                                                     </div>
                                                     :
-                                                    <a href={`${url}/${chap.number}`}>
+                                                    <a href={url}>
                                                         <div className="p-2 opacity-50 hover:opacity-100 hover:bg-yamier">
                                                             {chap.number}. {chap.title}
                                                         </div>

@@ -17,13 +17,18 @@ import Switch from "./sections/Switch";
 
 
 export default function Page() {
-  const [listing, setListing] = useState(false)
+  // vike
   const { bunkoban } = usePageContext() as customPageContext
+  const { volumes } = useData<Data>()
 
-  const { currentData, isSuccess} = useGetVolumeCoversQuery({ bunkoban: bunkoban }, { refetchOnMountOrArgChange: true })
-
+  // states
+  const [listing, setListing] = useState(false)
   const [loading, setLoadingState] = useState(getLoading())
   const [clickedChapter, setClickedChapter] = useState(0)
+
+  // redux
+  const { currentData, isSuccess} = useGetVolumeCoversQuery({ bunkoban: bunkoban }, { refetchOnMountOrArgChange: true })
+
 
   useEffect(() => {
     return subscribe(setLoadingState)
@@ -34,10 +39,6 @@ export default function Page() {
       setClickedChapter(0)
     }
   }, [loading])
-
-
-
-  const { volumes } = useData<Data>()
 
   return (
     <div className="md:flex justify-center">

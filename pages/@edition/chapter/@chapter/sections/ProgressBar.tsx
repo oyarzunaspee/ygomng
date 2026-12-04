@@ -1,7 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 
 const ProgressBar = () => {
+    // states
     const [progress, setProgress] = useState(0);
+
+    // hooks
     const ref = useRef<HTMLInputElement>(null);
 
     const handleScroll = () => {

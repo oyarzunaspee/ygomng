@@ -7,15 +7,16 @@ import { handleToggle } from "../../../../../store/slices/isScreenAdjusted";
 import { useScrollVisibility } from "../../../../../hooks/scrollFade";
 
 const ScalePage = () => {
+    // hooks
     const dispatch = useAppDispatch()
-
     const scroll = useScrollVisibility()
     
+    // redux
     const isScreenAdjusted = useAppSelector((state) => state.isScreenAdjusted.value)
 
     const Icon = isScreenAdjusted ? ArrowsPointingOutIcon : ArrowsPointingInIcon
 
-    const toggleScreenAdjust = () => {
+    const handleToggleAdjustPage = () => {
         dispatch(handleToggle())
     }
 
@@ -23,7 +24,7 @@ const ScalePage = () => {
         <>
             <div className="fixed right-10 top-10">
                 <button 
-                onClick={toggleScreenAdjust}
+                onClick={handleToggleAdjustPage}
                 className={`flex items-center text-white/50 hover:text-link hover:bg-link/20 p-2 rounded-md bg-white/20 cursor-pointer
                 ${scroll ? "opacity-100" : "opacity-0"}
                 transition-opacity ease-in-out duration-500`}>

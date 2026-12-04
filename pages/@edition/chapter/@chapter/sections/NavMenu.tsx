@@ -22,13 +22,17 @@ import JumpTo from "./JumpTo";
 
 
 const NavMenu = () => {
-    const dispatch = useAppDispatch()
+    // vike
+    const { urlParsed, bunkoban } = usePageContext() as customPageContext
 
+    // redux
+    const dispatch = useAppDispatch()
     const openMenu = useAppSelector((state) => state.pageMenu.value.open)
     const isFetching = useAppSelector((state) => state.pageMenu.value.isFetching)
+
+    // hooks
     const isLG = useMediaQuery();
 
-    const { urlParsed, bunkoban } = usePageContext() as customPageContext
 
     const menu = [
         {
