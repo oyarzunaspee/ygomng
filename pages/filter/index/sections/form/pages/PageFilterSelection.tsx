@@ -10,15 +10,15 @@ import WarningMessage from "../../../../../../components/Warning";
 
 
 const PageFilterSelection = ({ setValue, register, control }: Omit<CommonProps, "getValues">) => {
+    // vike
     const { data } = usePageContext()
     const { filterData } = data as DataFilterResponse
 
+    // forms
     const selectedPageFilter = useWatch({
         control,
         name: "page_filter"
     })
-
-
     const bunkoban = useWatch({
         control,
         name: "bunkoban"

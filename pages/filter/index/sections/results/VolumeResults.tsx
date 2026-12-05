@@ -1,12 +1,12 @@
 // external libraries
 import { useState, useEffect, useRef } from "react";
-import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, ChevronUpIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
 // redux
 import { useLazyGetVolumeChaptersQuery } from "../../../../../store/api/filterApi";
 // types
 import type { VolumeData } from "../../../../@edition/types";
 // components
-import ResultError from "./ResultError";
+import ErrorComponent from "../../../../../components/Error";
 
 interface VolumeResultProps {
     volumeData: Partial<VolumeData>[]
@@ -24,7 +24,7 @@ const VolumeResults = ({ volumeData, bunkoban }: VolumeResultProps) => {
     }, [volumeData])
 
 
-    const [triggerGetChapters, { isError, isLoading, isFetching, isSuccess, data }] = useLazyGetVolumeChaptersQuery()
+    const [triggerGetChapters, { isError, isLoading, isFetching, isSuccess, currentData }] = useLazyGetVolumeChaptersQuery()
 
     const handleSelectVolume = (volumeCounter: number) => {
         if (volumeCounter !== selectedVolume) setSelectedVolume(volumeCounter)
@@ -70,10 +70,15 @@ const VolumeResults = ({ volumeData, bunkoban }: VolumeResultProps) => {
                                         ${isSuccess && !isLoading ? "collapse-content" : "hidden"}
                                         `}>
                                 {isError &&
-                                    <ResultError />
+                                    <div className="flex justify-center text-link">
+                                        <div>
+                                            <ExclamationCircleIcon className="size-10 " />
+                                            <div className="flex justify-center">error</div>
+                                        </div>
+                                    </div>
                                 }
                                 <ul className="mt-4">
-                                    {data?.chapters.map((chapter) => {
+                                    {currentData?.chapters.map((chapter) => {
                                         return (
                                             <li key={`volume-chapter-list-${chapter.number}`} className="my-2">
                                                 <a href={`${bunkoban}/chapter/${chapter.number}`} className={isFetching || isLoading ? "pointer-events-none" : ""}>

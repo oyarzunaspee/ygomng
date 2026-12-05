@@ -12,20 +12,23 @@ import type { PageFilterData } from "../../../types";
 import VolumeResults from "./VolumeResults";
 import ChapterResults from "./ChapterResults";
 import PageResults from "./PageResults";
-import ResultError from "./ResultError";
 import ResultsLoading from "./ResultsLoading";
+import ErrorComponent from "../../../../../components/Error";
 
 
 const FilteredResults = () => {
-    const dispatch = useAppDispatch()
+    // vike
     const { urlParsed } = usePageContext()
-    const requestedQueries = useAppSelector((state) => state.requestedQueriesPresent.value)
 
+    // refux
+    const dispatch = useAppDispatch()
+    const requestedQueries = useAppSelector((state) => state.requestedQueriesPresent.value)
     const {
         data: response,
         isLoading,
         isError,
-        isSuccess
+        isSuccess,
+        refetch
     } = useGetFilterResultsQuery(urlParsed.searchOriginal ?? "", {
         // fetch if the button has been clicked (without changing tabs)
         // and there are other search parameters than tab and bunkoban
@@ -40,11 +43,19 @@ const FilteredResults = () => {
         }
     }, [urlParsed.search])
 
+    const handleError = () => {
+        refetch()
+    }
+
 
     if (isError) {
         return (
             <div className="mb-30">
-                <ResultError />
+                <ErrorComponent 
+                error="error"
+                handleError={handleError}
+                action="try again"
+                />
             </div>
         )
     }

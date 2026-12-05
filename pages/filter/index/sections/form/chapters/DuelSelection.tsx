@@ -41,10 +41,14 @@ const SelectedDuelsList = ({ duels, setValue }: { duels: string[] } & Pick<Commo
 };
 
 const DuelSelection = ({ control, setValue }: Pick<CommonProps, "control" | "setValue">) => {
-    const [autocompleteInput, setAutocompleteInput] = useState("")
+    // vike
     const { data } = usePageContext()
     const { filterData } = data as DataFilterResponse
 
+    // states
+    const [autocompleteInput, setAutocompleteInput] = useState("")
+
+    // forms
     const selectedDuelsList = useWatch({
         control,
         name: "duel"

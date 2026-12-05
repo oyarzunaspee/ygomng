@@ -6,9 +6,11 @@ import type { CommonProps } from "../FormBase";
 import type { DataFilterResponse } from "../../../../types";
 
 const ArcSelection = ({ register, control, setValue }: Pick<CommonProps, "register" | "control" | "setValue">) => {
+    // vike
     const { data } = usePageContext()
     const { filterData } = data as DataFilterResponse
 
+    // forms
     const selectedArc = useWatch({
         control,
         name: "arc"

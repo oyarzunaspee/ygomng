@@ -23,12 +23,16 @@ interface FilterButtonProps {
 }
 
 const FilterButton = ({ errors, handleSubmit, reset }: FilterButtonProps) => {
+    // vike
     const { urlParsed, data } = usePageContext()
     const { filterData } = data as DataFilterResponse
 
+    // redux
     const dispatch = useAppDispatch()
     const currentOpenTab = useAppSelector(state => state.currentOpenFilterTab.value)
     const requestedQueriesPresent = useAppSelector(state => state.requestedQueriesPresent.value)
+
+    // hooks
     const isLG = useMediaQuery();
 
     const handleFilter = async (data: FormType) => {

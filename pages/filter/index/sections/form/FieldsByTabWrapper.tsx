@@ -15,12 +15,15 @@ interface FieldsByTapWrapperProps {
 }
 
 const FieldsByTabWrapper = ({ children, name, last, altName }: FieldsByTapWrapperProps) => {
+    // vike
     const { data } = usePageContext()
     const { filterData } = data as DataFilterResponse
 
-    const currentOpenTab = useAppSelector(state => state.currentOpenFilterTab.value)
-
+    // states
     const [fieldsByTab, setFieldsByTab] = useState<string[]>(filterData.tabData.chapters)
+
+    // redux
+    const currentOpenTab = useAppSelector(state => state.currentOpenFilterTab.value)
 
     useEffect(() => {
         setFieldsByTab(

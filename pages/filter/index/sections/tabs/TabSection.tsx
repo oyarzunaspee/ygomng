@@ -9,9 +9,12 @@ import { changeFilterTab } from "../../../../../store/slices/currentOpenFilterTa
 import type { TabType, DataFilterResponse } from "../../../types";
 
 const FilterTabSection = () => {
-    const dispatch = useAppDispatch()
+    // vike
     const { data, urlParsed } = usePageContext()
     const { filterData } = data as DataFilterResponse
+
+    // redux
+    const dispatch = useAppDispatch()
     const currentOpenTab = useAppSelector(state => state.currentOpenFilterTab.value)
     const cachedFiltersByTab = useAppSelector(state => state.cachedFiltersByTab.value)
 

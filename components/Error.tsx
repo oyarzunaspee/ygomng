@@ -2,8 +2,8 @@ import { ArrowPathIcon, ArrowUturnLeftIcon } from "@heroicons/react/24/outline";
 import { MouseEventHandler } from "react";
 import donPNG from "../assets/don.png"
 
-const ErrorComponent = ({error, handleError, action, back, extra}: 
-    {error: string, handleError: MouseEventHandler<HTMLDivElement>, action: string, back?: boolean, extra?: React.ReactNode}) => {
+const ErrorComponent = ({error, handleError, action, back, children}: 
+    {error: string, handleError: MouseEventHandler<HTMLDivElement>, action: string, back?: boolean, children?: React.ReactNode}) => {
 
     return (
         <div className="h-screen w-full justify-center flex">
@@ -22,7 +22,7 @@ const ErrorComponent = ({error, handleError, action, back, extra}:
                     <ArrowPathIcon className="size-5 inline ml-2" />
                     }
                 </div>
-                {extra}
+                {children}
             </div>
 
         </div>

@@ -8,15 +8,6 @@ import ErrorComponent from "../../components/Error";
 export default function Page() {
   const { is404, abortStatusCode } = usePageContext();
 
-  const extra = (
-    <a href="https://kbsta.straw.page" rel="noopener noreferrer" className="mt-5 underline-offset-5 underline text-link">
-      <span>
-        shoot me a message
-      </span>
-      <ArrowTopRightOnSquareIcon className="size-6 inline ml-2" />
-    </a>
-  )
-
   let errorTitle;
   let errorAction = "back home"
 
@@ -43,13 +34,23 @@ export default function Page() {
 
   return (
     <>
-        <ErrorComponent
-          handleError={handleBackHome}
-          error={errorTitle}
-          action={errorAction}
-          back
-          extra={abortStatusCode === 500 ? extra : null}
-        />
+      <ErrorComponent
+        handleError={handleBackHome}
+        error={errorTitle}
+        action={errorAction}
+        back
+      >
+        <>
+        {abortStatusCode === 500 &&
+          <a href="https://kbsta.straw.page" rel="noopener noreferrer" className="mt-5 underline-offset-5 underline text-link">
+            <span>
+              shoot me a message
+            </span>
+            <ArrowTopRightOnSquareIcon className="size-6 inline ml-2" />
+          </a>
+        }
+        </>
+      </ErrorComponent>
 
     </>
   );

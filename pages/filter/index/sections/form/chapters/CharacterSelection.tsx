@@ -8,10 +8,14 @@ import type { CommonProps } from "../FormBase";
 import type { DataFilterResponse, CharacterType } from "../../../../types";
 
 const CharacterSelection = ({ control, setValue, register }: Omit<CommonProps, "getValues">) => {
-    const [engNames, setEngNames] = useState(false)
+    // vike
     const { data } = usePageContext()
     const { filterData } = data as DataFilterResponse
 
+    // states
+    const [engNames, setEngNames] = useState(false)
+
+    // forms
     const selectedChars = useWatch({
         control,
         name: "characters"
