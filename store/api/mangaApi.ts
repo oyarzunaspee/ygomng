@@ -28,7 +28,7 @@ export const mangaApi = createApi({
         }),
         getVolumeCovers: builder.query<CoverResponse, VolumeParams>({
             query: ({ bunkoban }) => ({
-                url: `covers/?bunkoban=${bunkoban}`,
+                url: `/covers?bunkoban=${bunkoban}`,
                 method: "GET"
             })
         }),
