@@ -82,7 +82,7 @@ const CardItem = ({ volume, covers, chapterRange, loading, clickedChapter, setCl
                                                 setClickedChapter(chap.number)
                                                 navigate(chapterUrl)
                                             }}
-                                            className="py-3 px-10 flex justify-between text-[17px] hover:link hover:text-link not-last:border-b border-dotted border-link">
+                                            className="py-3 px-10 md:px-2 lg:px-10 flex justify-between text-[17px] hover:link hover:text-link not-last:border-b border-dotted border-link">
                                             <span
                                                 className="hover:text-link">
                                                 {chap.number}. {bunkoban ? chap.jpn : chap.title}
