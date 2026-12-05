@@ -9,7 +9,7 @@ const URL = import.meta.env.PUBLIC_ENV__BACKEND_URL
 export const filterApi = createApi({
     reducerPath: "filterApi",
     baseQuery: fetchBaseQuery({
-        baseUrl: `/${URL}/v1/filter`,
+        baseUrl: `${URL}/v1/filter`,
         credentials: "include",
     }),
     endpoints: (builder) => ({
