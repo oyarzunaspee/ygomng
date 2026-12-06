@@ -6,25 +6,25 @@ import { useState, useEffect } from "react";
 
 export default function Page() {
 
-    const { book } = useData<Data>()
-    const scroll = useScrollVisibility()
+    // const { book } = useData<Data>()
+    // const scroll = useScrollVisibility()
 
-    const [fadeByClick, setFadeByClick] = useState(false)
+    // const [fadeByClick, setFadeByClick] = useState(false)
 
 
-    const ref = useOutsideClick(() => {
-        setFadeByClick(true)
-    });
+    // const ref = useOutsideClick(() => {
+    //     setFadeByClick(true)
+    // });
     
-    useEffect(() => {
-        if (fadeByClick) {
-            setFadeByClick(false)
-        }
-    }, [scroll])
+    // useEffect(() => {
+    //     if (fadeByClick) {
+    //         setFadeByClick(false)
+    //     }
+    // }, [scroll])
 
     return (
-        <>
-            <div ref={ref} className={`fixed inset bg-yamier w-full py-3 px-2
+        <>aaaa
+            {/* <div ref={ref} className={`fixed inset bg-yamier w-full py-3 px-2
             transition-opacity ease-in-out duration-500
             ${(fadeByClick && !scroll)|| (scroll && !fadeByClick) ? "opacity-100" : "opacity-0"}    
             `}>
@@ -67,7 +67,7 @@ export default function Page() {
                         key={page.number}
                         src={page.full_link} />
                 )
-            })}
+            })} */}
         </>
     )
 }

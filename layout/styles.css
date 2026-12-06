@@ -70,3 +70,19 @@
 .graded {
   @apply bg-linear-to-b from-rose-400 to-violet-400;
 }
+
+.book-desc {
+  @apply text-xs;
+
+  li:not(:last-child) {
+    @apply mb-5;
+  }
+
+  li label {
+    @apply opacity-75 block mb-2;
+  }
+
+  li span {
+    @apply text-lg;
+  }
+}

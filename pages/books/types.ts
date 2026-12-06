@@ -1,8 +1,12 @@
 export type BookData = {
     type: string;
+    jpn: string;
+    publisher: string;
+    year: number;
     short: string;
     _id: string;
     cover: string;
+    samples: string[];
     title: string;
 }
 

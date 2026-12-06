@@ -11,7 +11,7 @@ async function guard(pageContext: PageContext) {
     const books = pageContext.urlParsed.pathnameOriginal.startsWith("/books")
     const bunkoban = ["original", "bunkoban"].includes(pageContext.routeParams.edition)
 
-    if (!bunkoban && !filter) {
+    if (!bunkoban && !filter && !books) {
         throw render(404)
     }
 
