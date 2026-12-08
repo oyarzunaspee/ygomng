@@ -26,6 +26,6 @@ async function data() {
     }
 
   } catch (err: any) {
-    throw render(err._pageContextAbort.abortStatusCode)
+    throw render(500)
   }
 }
