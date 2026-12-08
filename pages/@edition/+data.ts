@@ -27,7 +27,7 @@ async function data(pageContext: customPageContext) {
     }
 
   } catch (err: any) {
-    console.log(err)
+    console.log(err.json())
     throw render(err._pageContextAbort.abortStatusCode)
   }
 }
