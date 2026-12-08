@@ -21,7 +21,7 @@ export const filterApi = createApi({
         }),
         getVolumeChapters: builder.query<ResponseVolumeChaptersType, number>({
             query: (volume) => ({
-                url: `/volume/${volume}`,
+                url: `/volume/${volume}/chapters`,
                 method: "GET"
             })
         })

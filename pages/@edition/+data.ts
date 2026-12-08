@@ -9,7 +9,7 @@ import type { VolumeResponse } from "./types";
 const URL = import.meta.env.PUBLIC_ENV__BACKEND_URL
 
 async function data(pageContext: customPageContext) {
-  const dataUrl = `${URL}/v1/manga?bunkoban=${pageContext.bunkoban}`
+  const dataUrl = `${URL}/v1/manga/volumes?bunkoban=${pageContext.bunkoban}`
   let volumeRes: VolumeResponse
 
   try {

@@ -6,7 +6,7 @@ import filterData from "../filterData";
 
 async function data() {
 
-  const dataUrl = `${import.meta.env.PUBLIC_ENV__BACKEND_URL}/v1/filter`
+  const dataUrl = `${import.meta.env.PUBLIC_ENV__BACKEND_URL}/v1/filter/populate`
 
   let filterRes: FilterResponse
   try {

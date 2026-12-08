@@ -22,25 +22,25 @@ export const mangaApi = createApi({
     endpoints: (builder) => ({
         getVolumes: builder.query<VolumeResponse, VolumeParams>({
             query: ({ bunkoban }) => ({
-                url: `?bunkoban=${bunkoban}`,
+                url: `/volumes?bunkoban=${bunkoban}`,
                 method: "GET"
             })
         }),
         getVolumeCovers: builder.query<CoverResponse, VolumeParams>({
             query: ({ bunkoban }) => ({
-                url: `/covers?bunkoban=${bunkoban}`,
+                url: `/volumes/covers?bunkoban=${bunkoban}`,
                 method: "GET"
             })
         }),
         getChapter: builder.query<ChapterResponse, VolumeParams & ChapterParams>({
             query: ({ bunkoban, chap_num }) => ({
-                url: `/${chap_num}/pages?bunkoban=${bunkoban}`,
+                url: `/chapter/${chap_num}/pages?bunkoban=${bunkoban}`,
                 method: "GET"
             })
         }),
         getComparePages: builder.query<ComparisonResponse, ChapterParams>({
             query: ({ bunkoban, chap_num}) => ({
-                url: `/${chap_num}/compare?bunkoban=${bunkoban}`,
+                url: `/chapter/${chap_num}/compare?bunkoban=${bunkoban}`,
                 method: "GET"
             })
         })
