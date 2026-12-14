@@ -12,35 +12,36 @@ type ChapterParams = VolumeParams & {
 }
 
 const URL = import.meta.env.PUBLIC_ENV__BACKEND_URL
+const baseURL = import.meta.env.PUBLIC_ENV__ENV === "prod" ? URL : "/api"
 
 export const mangaApi = createApi({
     reducerPath: "mangaApi",
     baseQuery: fetchBaseQuery({
-        baseUrl: `${URL}/v1/manga`,
+        baseUrl: `${baseURL}/v1/manga`,
         credentials: "include",
     }),
     endpoints: (builder) => ({
         getVolumes: builder.query<VolumeResponse, VolumeParams>({
             query: ({ bunkoban }) => ({
-                url: `?bunkoban=${bunkoban}`,
+                url: `/volumes?bunkoban=${bunkoban}`,
                 method: "GET"
             })
         }),
         getVolumeCovers: builder.query<CoverResponse, VolumeParams>({
             query: ({ bunkoban }) => ({
-                url: `/covers?bunkoban=${bunkoban}`,
+                url: `/volumes/covers?bunkoban=${bunkoban}`,
                 method: "GET"
             })
         }),
         getChapter: builder.query<ChapterResponse, VolumeParams & ChapterParams>({
             query: ({ bunkoban, chap_num }) => ({
-                url: `/${chap_num}/pages?bunkoban=${bunkoban}`,
+                url: `/chapter/${chap_num}/pages?bunkoban=${bunkoban}`,
                 method: "GET"
             })
         }),
         getComparePages: builder.query<ComparisonResponse, ChapterParams>({
             query: ({ bunkoban, chap_num}) => ({
-                url: `/${chap_num}/compare?bunkoban=${bunkoban}`,
+                url: `/chapter/${chap_num}/compare?bunkoban=${bunkoban}`,
                 method: "GET"
             })
         })

@@ -12,6 +12,7 @@
     "@heroicons/react": "^2.2.0",
     "@hookform/resolvers": "^7.0.7",
     "@reduxjs/toolkit": "^2.15.0",
+    "@sentry/react": "^11.27.0",
     "@smakss/react-scroll-direction": "^4.3.1",
     "@vikejs/hono": "^0.2.1",
     "class-variance-authority": "^0.7.1",

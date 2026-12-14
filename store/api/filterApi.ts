@@ -5,11 +5,12 @@ import type { ChapterData } from "../../pages/@edition/types";
 
 
 const URL = import.meta.env.PUBLIC_ENV__BACKEND_URL
+const baseURL = import.meta.env.PUBLIC_ENV__ENV === "prod" ? URL : "/api"
 
 export const filterApi = createApi({
     reducerPath: "filterApi",
     baseQuery: fetchBaseQuery({
-        baseUrl: `${URL}/v1/filter`,
+        baseUrl: `${baseURL}/v1/filter`,
         credentials: "include",
     }),
     endpoints: (builder) => ({
@@ -21,7 +22,7 @@ export const filterApi = createApi({
         }),
         getVolumeChapters: builder.query<ResponseVolumeChaptersType, number>({
             query: (volume) => ({
-                url: `/volume/${volume}`,
+                url: `/volume/${volume}/chapters`,
                 method: "GET"
             })
         })
