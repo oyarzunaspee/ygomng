@@ -12,11 +12,12 @@ type ChapterParams = VolumeParams & {
 }
 
 const URL = import.meta.env.PUBLIC_ENV__BACKEND_URL
+const baseURL = import.meta.env.PUBLIC_ENV__ENV === "prod" ? URL : "/api"
 
 export const mangaApi = createApi({
     reducerPath: "mangaApi",
     baseQuery: fetchBaseQuery({
-        baseUrl: `${URL}/v1/manga`,
+        baseUrl: `${baseURL}/v1/manga`,
         credentials: "include",
     }),
     endpoints: (builder) => ({
