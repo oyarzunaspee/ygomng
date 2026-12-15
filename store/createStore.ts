@@ -15,11 +15,13 @@ import type { TabType } from "../pages/filter/types";
 import { authApi } from "./api/authApi";
 import { mangaApi } from "./api/mangaApi";
 import { filterApi } from "./api/filterApi";
+import { booksApi } from "./api/bookApi";
 
 const reducer = combineReducers({
   [mangaApi.reducerPath]: mangaApi.reducer,
   [authApi.reducerPath]: authApi.reducer,
   [filterApi.reducerPath]: filterApi.reducer,
+  [booksApi.reducerPath]: booksApi.reducer,
   pageMenu: pageMenuSlice,
   jumpToChapter: jumpToChapterSlice,
   maxNextChapter: maxNextChapterSlice,
@@ -62,7 +64,7 @@ const createStore = (pageContext: PageContext) => {
         thunk: {
           extraArgument: { pageContext }
         },
-      }).concat(authApi.middleware, mangaApi.middleware, filterApi.middleware),
+      }).concat(authApi.middleware, mangaApi.middleware, filterApi.middleware, booksApi.middleware),
   })
 }
 
