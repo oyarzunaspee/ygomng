@@ -6,13 +6,11 @@ import {
 } from "react";
 // internal hooks
 import { getLoading, subscribe } from "#root/hooks/loadingState";
-// redux
-import { useAppSelector } from "#root/store/hooks";
 // types
-import type { ChapterData } from "../../../../@edition/types";
+import type { ChapterDataType } from "#root/types/manga";
 
 interface ChapterResultProps {
-    chapterData: ChapterData[]
+    chapterData: ChapterDataType[]
     bunkoban: string
 }
 

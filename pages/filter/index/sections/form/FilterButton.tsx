@@ -10,22 +10,22 @@ import { useAppSelector, useAppDispatch } from "#root/store/hooks";
 import { updateCachedFilters, clearCachedFilters } from "#root/store/slices/cachedFiltersByTab";
 import { updateRequestedQueriesState } from "#root/store/slices/requestedQueriesPresent";
 // types
-import type { FormType } from "../../../types";
+import type { FormDataType, RequestFormType } from "#root/types/filter";
 import type { UseFormHandleSubmit, FieldErrors } from "react-hook-form";
-import type { DataFilterResponse } from "../../../types";
+
 // components
 import WarningMessage from "#root/components/Warning";
 
 interface FilterButtonProps {
     errors: FieldErrors
-    handleSubmit: UseFormHandleSubmit<FormType>
-    reset: UseFormReset<FormType>
+    handleSubmit: UseFormHandleSubmit<RequestFormType>
+    reset: UseFormReset<RequestFormType>
 }
 
 const FilterButton = ({ errors, handleSubmit, reset }: FilterButtonProps) => {
     // vike
     const { urlParsed, data } = usePageContext()
-    const { filterData } = data as DataFilterResponse
+    const { tabData } = data as FormDataType
 
     // redux
     const dispatch = useAppDispatch()
@@ -35,7 +35,7 @@ const FilterButton = ({ errors, handleSubmit, reset }: FilterButtonProps) => {
     // hooks
     const isLG = useMediaQuery();
 
-    const handleFilter = async (data: FormType) => {
+    const handleFilter = async (data: RequestFormType) => {
 
         // open new tab with manga homepage if volume filter with null saga
         if (currentOpenTab === "volumes" && !data.saga) {
@@ -53,13 +53,13 @@ const FilterButton = ({ errors, handleSubmit, reset }: FilterButtonProps) => {
             let validFieldsPerTab;
             switch (currentOpenTab) {
                 case "volumes":
-                    validFieldsPerTab = filterData.tabData.volumes
+                    validFieldsPerTab = tabData.volumes
                     break
                 case "chapters":
-                    validFieldsPerTab = [...filterData.tabData.volumes, ...filterData.tabData.chapters]
+                    validFieldsPerTab = [...tabData.volumes, ...tabData.chapters]
                     break
                 case "pages":
-                    validFieldsPerTab = Object.values(filterData.tabData).flat()
+                    validFieldsPerTab = Object.values(tabData).flat()
                     break
             }
 

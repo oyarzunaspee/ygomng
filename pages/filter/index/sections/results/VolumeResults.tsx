@@ -4,12 +4,12 @@ import { ChevronDownIcon, ChevronUpIcon, ExclamationCircleIcon } from "@heroicon
 // redux
 import { useLazyGetVolumeChaptersQuery } from "#root/store/api/filterApi";
 // types
-import type { VolumeData } from "../../../../@edition/types";
+import type { VolumeDataType } from "#root/types/manga";
 // components
 import ErrorComponent from "#root/components/Error";
 
 interface VolumeResultProps {
-    volumeData: Partial<VolumeData>[]
+    volumeData: Partial<VolumeDataType>[]
     bunkoban: string
 }
 
@@ -78,7 +78,7 @@ const VolumeResults = ({ volumeData, bunkoban }: VolumeResultProps) => {
                                     </div>
                                 }
                                 <ul className="mt-4">
-                                    {currentData?.chapters.map((chapter) => {
+                                    {currentData?.data.map((chapter) => {
                                         return (
                                             <li key={`volume-chapter-list-${chapter.number}`} className="my-2">
                                                 <a href={`${bunkoban}/chapter/${chapter.number}`} className={isFetching || isLoading ? "pointer-events-none" : ""}>

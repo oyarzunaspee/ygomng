@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useWatch } from "react-hook-form";
 import { usePageContext } from "vike-react/usePageContext";
 // types
-import type { DataFilterResponse } from "../../../../types";
+import type { FormDataType } from "#root/types/filter";
 import type { CommonProps } from "../FormBase";
 // components
 import WarningMessage from "#root/components/Warning";
@@ -12,7 +12,7 @@ import WarningMessage from "#root/components/Warning";
 const PageFilterSelection = ({ setValue, register, control }: Omit<CommonProps, "getValues">) => {
     // vike
     const { data } = usePageContext()
-    const { filterData } = data as DataFilterResponse
+    const { editionExcludedPageFilters, page } = data as FormDataType
 
     // forms
     const selectedPageFilter = useWatch({
@@ -26,8 +26,8 @@ const PageFilterSelection = ({ setValue, register, control }: Omit<CommonProps, 
 
 
     const returnConditionals = (query: string) => {
-        const bunkobanConditional = bunkoban && filterData.editionExcludedPageFilters["bunkoban"].includes(query)
-        const originalConditional = !bunkoban && filterData.editionExcludedPageFilters["original"].includes(query)
+        const bunkobanConditional = bunkoban && editionExcludedPageFilters["bunkoban"].includes(query)
+        const originalConditional = !bunkoban && editionExcludedPageFilters["original"].includes(query)
         return { bunkobanConditional, originalConditional }
     }
 
@@ -56,7 +56,7 @@ const PageFilterSelection = ({ setValue, register, control }: Omit<CommonProps, 
 
     return (
         <>
-            {filterData.page.map(option => {
+            {page.map(option => {
                 const isFilterAvailable = checkAvailability(option.query)
                 const warning = addWarning(option.query)
                 return (

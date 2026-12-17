@@ -1,5 +1,5 @@
 import { useRef, useEffect } from "react";
-import type { PageFilterData } from "../../../types";
+import type { PageFilterData } from "#root/types/filter";
 
 interface PageResultProps {
     pageData: PageFilterData[]

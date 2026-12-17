@@ -18,9 +18,6 @@ import ProgressBar from "./sections/ProgressBar";
 import PageList from "./sections/PageList";
 import Splash from "#root/components/Splash";
 import ErrorComponent from "#root/components/Error";
-import donPNG from "#root/assets/don.png";
-
-// import type { Data } from "./+data";
 
 
 export default function Page() {
@@ -48,10 +45,10 @@ export default function Page() {
     }, [])
 
     useEffect(() => {
-        if (isSuccess && currentData) {
-            dispatch(setLastChapter(currentData?.next_limit))
+        if (isSuccess && currentData?.data) {
+            dispatch(setLastChapter(currentData.data.next_limit))
         }
-    }, [currentData])
+    }, [currentData?.data])
 
     const handleError = () => {
         refetch()
@@ -76,9 +73,9 @@ export default function Page() {
 
 
 
-            {(currentData && currentData?.pages) ?
+            {(currentData && currentData?.data.pages) ?
                 <PageList
-                    pages={currentData.pages ?? []}
+                    pages={currentData.data.pages ?? []}
                     isFetching={isFetching}
                 />
                 :

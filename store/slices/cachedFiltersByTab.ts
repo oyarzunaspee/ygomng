@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import type { FiltersByTab } from "#root/pages/filter/types";
+import type { FiltersByTab } from "#root/types/filter";
 
 type CachedPayload = {
   tab: keyof FiltersByTab;

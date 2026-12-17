@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import type { TabType } from "#root/pages/filter/types";
+import { TabType } from "#root/types/filter";
 
 interface CurrentOpenFilterTabState {
   value: TabType;

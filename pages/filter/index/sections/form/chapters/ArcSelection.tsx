@@ -3,12 +3,12 @@ import { useWatch } from "react-hook-form";
 import { usePageContext } from "vike-react/usePageContext";
 // types
 import type { CommonProps } from "../FormBase";
-import type { DataFilterResponse } from "../../../../types";
+import type { FormDataType } from "#root/types/filter";
 
 const ArcSelection = ({ register, control, setValue }: Pick<CommonProps, "register" | "control" | "setValue">) => {
     // vike
     const { data } = usePageContext()
-    const { filterData } = data as DataFilterResponse
+    const { arc } = data as FormDataType
 
     // forms
     const selectedArc = useWatch({
@@ -31,7 +31,7 @@ const ArcSelection = ({ register, control, setValue }: Pick<CommonProps, "regist
 
     return (
         <div>
-            {filterData.arc.map((arc) => {
+            {arc.map((arc) => {
                 return (
                     <div key={`arc-select-${arc.number}`} className="border-transparent border-b hover:border-link border-dotted py-1">
                         <div className="flex justify-between items-center">

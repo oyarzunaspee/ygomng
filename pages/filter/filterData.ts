@@ -1,7 +1,7 @@
-import type { FilterType } from "./types"
+import type { FetchedFormDataType } from "#root/types/filter";
 
 
-const filterData = (fetchedData: FilterType) => {
+const filterData = (fetchedData: FetchedFormDataType) => {
 
 
     const FilterData = {

@@ -6,12 +6,12 @@ import { usePageContext } from "vike-react/usePageContext";
 import WarningMessage from "#root/components/Warning";
 // types
 import type { CommonProps } from "../FormBase";
-import type { DataFilterResponse } from "../../../../types";
+import type { FormDataType } from "#root/types/filter";
 
 
 const SagaSelection = ({ register, setValue, control }: Omit<CommonProps, "getValues">) => {
     const { data } = usePageContext()
-    const { filterData } = data as DataFilterResponse
+    const { saga } = data as FormDataType
 
     const bunkoban = useWatch({
         control,
@@ -51,7 +51,7 @@ const SagaSelection = ({ register, setValue, control }: Omit<CommonProps, "getVa
                 <option value="">
                     No saga selected
                 </option>
-                {filterData.saga.map((saga) => (
+                {saga.map((saga) => (
                     <option key={`saga-select-${saga}`} value={saga}>
                         {saga}
                     </option>

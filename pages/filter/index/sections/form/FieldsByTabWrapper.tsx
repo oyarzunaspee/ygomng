@@ -5,7 +5,7 @@ import { usePageContext } from "vike-react/usePageContext";
 // internal hooks
 import { useAppSelector } from "#root/store/hooks";
 // types
-import type { DataFilterResponse, TabType } from "../../../types";
+import type { TabType, FormDataType } from "#root/types/filter";
 
 interface FieldsByTapWrapperProps {
     children: React.ReactNode
@@ -17,17 +17,17 @@ interface FieldsByTapWrapperProps {
 const FieldsByTabWrapper = ({ children, name, last, altName }: FieldsByTapWrapperProps) => {
     // vike
     const { data } = usePageContext()
-    const { filterData } = data as DataFilterResponse
+    const { tabData } = data as FormDataType
 
     // states
-    const [fieldsByTab, setFieldsByTab] = useState<string[]>(filterData.tabData.chapters)
+    const [fieldsByTab, setFieldsByTab] = useState<string[]>(tabData.chapters)
 
     // redux
     const currentOpenTab = useAppSelector(state => state.currentOpenFilterTab.value)
 
     useEffect(() => {
         setFieldsByTab(
-            filterData.tabData[currentOpenTab as TabType]
+            tabData[currentOpenTab as TabType]
         )
     }, [currentOpenTab])
 

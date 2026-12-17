@@ -1,24 +1,28 @@
 export { data };
 export type Data = Awaited<ReturnType<typeof data>>
 import { render } from "vike/abort";
-import type { FilterResponse, FilterType } from "../types";
+import type { FormDataType } from "#root/types/filter";
 import filterData from "../filterData";
+
+type ResponseType = {
+  data: FormDataType
+}
 
 async function data() {
 
   const dataUrl = `${import.meta.env.PUBLIC_ENV__BACKEND_URL}/v1/filter/populate`
 
-  let filterRes: FilterResponse
+  let filterRes: ResponseType
   try {
     const response = await fetch(dataUrl)
-    filterRes = (await response.json()) as FilterResponse
+    filterRes = (await response.json()) as ResponseType
 
     if (response.status == 200) {
-      const fetchedData = filterRes.filters as FilterType
+      const fetchedData = filterRes.data as FormDataType
 
-      const FilterData = filterData(fetchedData)
+      const FormData = filterData(fetchedData)
 
-      return { filterData: FilterData }
+      return FormData
     } else if (response.status == 401) {
       throw render(401)
     } else {

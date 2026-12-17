@@ -2,7 +2,7 @@
 import { usePageContext } from "vike-react/usePageContext";
 import { navigate } from "vike/client/router";
 // types
-import type { VolumeData } from "../types";
+import type { VolumeDataType } from "#root/types/manga";
 import type { customPageContext } from "../../+onCreatePageContext";
 
 interface ListProps {
@@ -12,7 +12,7 @@ interface ListProps {
 }
 
 
-const List = ({ volumes, loading, clickedChapter, setClickedChapter}: { volumes: VolumeData[]} & ListProps ) => {
+const List = ({ volumes, loading, clickedChapter, setClickedChapter}: { volumes: VolumeDataType[]} & ListProps ) => {
 
     return (
         <>
@@ -33,7 +33,7 @@ const List = ({ volumes, loading, clickedChapter, setClickedChapter}: { volumes:
     )
 }
 
-const ListItem = ({ volume, loading, clickedChapter, setClickedChapter }: {volume: VolumeData} & ListProps) => {
+const ListItem = ({ volume, loading, clickedChapter, setClickedChapter }: {volume: VolumeDataType} & ListProps) => {
     const { urlParsed, bunkoban } = usePageContext() as customPageContext
 
     return (

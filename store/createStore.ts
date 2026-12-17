@@ -9,12 +9,12 @@ import currentOpenFilterTabSlice from "./slices/currentOpenFilterTab";
 import isScreenAdjustedSlice from "./slices/isScreenAdjusted";
 import cachedFiltersByTabSlice from "./slices/cachedFiltersByTab";
 import requestedQueriesPresentSlice from "./slices/requestedQueriesPresent";
-import type { TabType } from "../pages/filter/types";
-
 
 import { authApi } from "./api/authApi";
 import { mangaApi } from "./api/mangaApi";
 import { filterApi } from "./api/filterApi";
+// types
+import type { TabType } from "#root/types/filter";
 
 const reducer = combineReducers({
   [mangaApi.reducerPath]: mangaApi.reducer,

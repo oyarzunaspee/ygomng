@@ -6,12 +6,12 @@ import { navigate } from "vike/client/router";
 import { useAppSelector, useAppDispatch } from "#root/store/hooks";
 import { changeFilterTab } from "#root/store/slices/currentOpenFilterTab";
 // types
-import type { TabType, DataFilterResponse } from "../../../types";
+import type { TabType, FormDataType } from "#root/types/filter";
 
 const FilterTabSection = () => {
     // vike
     const { data, urlParsed } = usePageContext()
-    const { filterData } = data as DataFilterResponse
+    const { tabData } = data as FormDataType
 
     // redux
     const dispatch = useAppDispatch()
@@ -34,7 +34,7 @@ const FilterTabSection = () => {
     }
     return (
         <>
-            {Object.keys(filterData.tabData).map((tab) => {
+            {Object.keys(tabData).map((tab) => {
                 return (
                     <div
                         key={tab}

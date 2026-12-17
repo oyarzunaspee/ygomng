@@ -1,9 +1,8 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-
-export type Tabs = "volumes" | "chapters" | "pages";
+import type { TabType } from "#root/types/filter";
 
 interface FilterTabNavState {
-  value: "volumes" | "chapters" | "pages";
+  value: TabType
 }
 
 const initialState: FilterTabNavState = { value: "volumes" }
@@ -12,7 +11,7 @@ const filterTabNavSlice = createSlice({
   name: "filterTabNav",
   initialState,
   reducers: {
-    changeFilterTab(state, action: PayloadAction<Tabs>) {
+    changeFilterTab(state, action: PayloadAction<TabType>) {
       state.value = action.payload
     }
   }

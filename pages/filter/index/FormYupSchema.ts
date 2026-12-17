@@ -1,8 +1,8 @@
 import * as yup from "yup";
 import { useAppSelector } from "#root/store/hooks";
-import type { DataFilterType } from "../types";
+import type { FormDataType } from "#root/types/filter";
 
-const buildSchema = (filterData: DataFilterType) => {
+const buildSchema = (filterData: FormDataType) => {
     const currentOpenTab = useAppSelector(state => state.currentOpenFilterTab.value)
 
     const shcema = yup.object({

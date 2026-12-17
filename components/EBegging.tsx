@@ -1,5 +1,5 @@
 import IsonoPNG from "#root/assets/ebegging.png";
-import JonouchiPNG from "#root/assets/ebegging-sm.png"
+import JonouchiPNG from "#root/assets/ebegging-sm.png";
 import { useMediaQuery } from "#root/hooks/mediaQuery";
 import * as Sentry from "@sentry/react";
 

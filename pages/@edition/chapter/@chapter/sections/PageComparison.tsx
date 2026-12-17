@@ -1,13 +1,23 @@
+// redux
 import { useAppSelector } from "#root/store/hooks";
+// internal hooks
 import { useMediaQuery } from "#root/hooks/mediaQuery";
+// external library
 import {
     ComparisonItem,
     ComparisonHandle,
     Comparison
 } from "#root/components/shadcn/components/ui/comparison";
-import type { PageData } from "../types";
+// types
+import type { PageDataType } from "#root/types/manga";
 
-const PageComparison = ({ page, comparePages, i }: { page: PageData, comparePages?: Partial<PageData>[], i: number }) => {
+interface PageComparisonProps {
+    page: PageDataType
+    comparePages?: Partial<PageDataType>[]
+    i: number
+}
+
+const PageComparison = ({ page, comparePages, i }: PageComparisonProps) => {
 
     const isLG = useMediaQuery();
     const screenAdjustPage = useAppSelector((state) => state.isScreenAdjusted.value)

@@ -19,7 +19,7 @@ import Switch from "./sections/Switch";
 export default function Page() {
   // vike
   const { bunkoban } = usePageContext() as customPageContext
-  const { volumes } = useData<Data>()
+  const volumes = useData<Data>()
 
   // states
   const [listing, setListing] = useState(false)
@@ -61,7 +61,7 @@ export default function Page() {
             :
             <Card
               volumes={volumes}
-              covers={currentData?.covers ?? []}
+              covers={currentData?.data ?? []}
               loading={loading}
               clickedChapter={clickedChapter}
               setClickedChapter={setClickedChapter}

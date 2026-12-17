@@ -13,14 +13,14 @@ import { toggleJumpTo } from "#root/store/slices/jumpToChapter";
 import { useOutsideClick } from "#root/hooks/outsideClick";
 import { useMediaQuery } from "#root/hooks/mediaQuery";
 // types
-import type { customPageContext } from "#root/+onCreatePageContext";
-import type { VolumeData, VolumeResponse } from "../../../types";
+import type { customPageContext } from "#root/pages/+onCreatePageContext";
+import type { VolumeDataType } from "#root/types/manga";
 
 
 const JumpTo = () => {
     // vike
-    const { data } = usePageContext() as customPageContext
-    const { volumes } = data as VolumeResponse
+    const { data } = usePageContext()
+    const volumeData = data as VolumeDataType[]
 
     // hooks
     const isLG = useMediaQuery();
@@ -32,9 +32,9 @@ const JumpTo = () => {
     return (
         <div className="z-90">
             {isLG ?
-                <Desktop isOpen={isOpen} volumes={volumes} />
+                <Desktop isOpen={isOpen} volumes={volumeData} />
                 :
-                <Mobile isOpen={isOpen} volumes={volumes} />
+                <Mobile isOpen={isOpen} volumes={volumeData} />
             }
         </div>
     )
@@ -42,7 +42,7 @@ const JumpTo = () => {
 }
 
 
-const Mobile = ({ isOpen, volumes }: { isOpen: boolean, volumes?: VolumeData[] }) => {
+const Mobile = ({ isOpen, volumes }: { isOpen: boolean, volumes?: VolumeDataType[] }) => {
     // vike
     const { bunkoban, currentChapter } = usePageContext() as customPageContext
 
@@ -95,7 +95,7 @@ const Mobile = ({ isOpen, volumes }: { isOpen: boolean, volumes?: VolumeData[] }
     )
 }
 
-const Desktop = ({ isOpen, volumes }: { isOpen: boolean, volumes?: VolumeData[] }) => {
+const Desktop = ({ isOpen, volumes }: { isOpen: boolean, volumes?: VolumeDataType[] }) => {
     // vike
     const { bunkoban, currentChapter } = usePageContext() as customPageContext
 

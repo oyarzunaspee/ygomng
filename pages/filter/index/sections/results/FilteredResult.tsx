@@ -6,8 +6,8 @@ import { useAppSelector, useAppDispatch } from "#root/store/hooks";
 import { useGetFilterResultsQuery } from "#root/store/api/filterApi";
 import { updateRequestedQueriesState } from "#root/store/slices/requestedQueriesPresent";
 // types
-import type { VolumeData, ChapterData } from "../../../../@edition/types";
-import type { PageFilterData } from "../../../types";
+import type { VolumeDataType, ChapterDataType } from "#root/types/manga";
+import type { PageFilterData } from "#root/types/filter";
 // components
 import VolumeResults from "./VolumeResults";
 import ChapterResults from "./ChapterResults";
@@ -75,13 +75,13 @@ const FilteredResults = () => {
         <div className="lg:p-5 lg:mb-30">
             <div className="w-full lg:p-10">
                 {urlParsed.search.tab === "volumes" &&
-                    <VolumeResults volumeData={response.results as VolumeData[]} bunkoban={bunkoban} />
+                    <VolumeResults volumeData={response.data.results as VolumeDataType[]} bunkoban={bunkoban} />
                 }
                 {urlParsed.search.tab === "chapters" &&
-                    <ChapterResults chapterData={response.results as ChapterData[]} bunkoban={bunkoban} />
+                    <ChapterResults chapterData={response.data.results as ChapterDataType[]} bunkoban={bunkoban} />
                 }
                 {urlParsed.search.tab === "pages" &&
-                    <PageResults pageData={response.results as PageFilterData[]} bunkoban={bunkoban} />
+                    <PageResults pageData={response.data.results as PageFilterData[]} bunkoban={bunkoban} />
                 }
             </div>
         </div>

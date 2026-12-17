@@ -16,7 +16,7 @@ import PageFilterSelection from "./pages/PageFilterSelection";
 import FieldsByTabWrapper from "./FieldsByTabWrapper";
 import FilterButton from "./FilterButton";
 // types
-import type { FormType, DataFilterResponse } from "../../../types";
+import type { RequestFormType, FormDataType } from "#root/types/filter";
 import type {
     UseFormSetValue,
     UseFormRegister,
@@ -24,18 +24,18 @@ import type {
 } from "react-hook-form";
 
 export interface CommonProps {
-    control: Control<FormType>
-    setValue: UseFormSetValue<FormType>
-    register: UseFormRegister<FormType>
-    getValues: UseFormGetValues<FormType>
+    control: Control<RequestFormType>
+    setValue: UseFormSetValue<RequestFormType>
+    register: UseFormRegister<RequestFormType>
+    getValues: UseFormGetValues<RequestFormType>
 }
 
 const FormBase = () => {
     const { urlParsed, data } = usePageContext()
-    const { filterData } = data as DataFilterResponse
+    const formData = data as FormDataType
     const currentOpenTab = useAppSelector(state => state.currentOpenFilterTab.value)
 
-    const schema = buildSchema(filterData)
+    const schema = buildSchema(formData)
 
 
     const {
@@ -45,7 +45,7 @@ const FormBase = () => {
         setValue,
         handleSubmit,
         formState: { errors }
-    } = useForm<FormType>({
+    } = useForm<RequestFormType>({
         resolver: yupResolver(schema),
         defaultValues: {
             bunkoban: urlParsed.search.bunkoban === "true",

@@ -1,7 +1,6 @@
 import "./styles.css";
 // external libraries
 import { usePageContext } from "vike-react/usePageContext";
-import type { ReactNode } from "react";
 // types
 import type { customPageContext } from "#root/pages/+onCreatePageContext";
 // components

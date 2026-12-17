@@ -13,12 +13,12 @@ import { closeCompare } from "#root/store/slices/pageMenu";
 // components
 import PageComparison from "./PageComparison";
 // types
-import type { PageData, ComparisonResponse } from "../types";
+import type { PageDataType, ComparisonResponseType } from "#root/types/manga";
 import type { customPageContext } from "../../../../+onCreatePageContext";
 
 
 interface PageListProps {
-    pages: PageData[]
+    pages: PageDataType[]
     isFetching: boolean
 }
 
@@ -35,7 +35,7 @@ const PageList = ({ pages, isFetching }: PageListProps) => {
     const clickedDoublePage = useRef<HTMLDivElement | null>(null);
     const [loading, setLoadingState] = useState(getLoading())
     const [expandedDoublePages, setExpandedDoublePages] = useState(false)
-    const [comparePagesList, setComparePagesList] = useState<ComparisonResponse | null>(null)
+    const [comparePagesList, setComparePagesList] = useState<ComparisonResponseType | null>(null)
 
     // redux
     const dispatch = useAppDispatch()
@@ -58,7 +58,7 @@ const PageList = ({ pages, isFetching }: PageListProps) => {
     // populate comparison list when api returns data
     useEffect(() => {
         dispatch(closeScreen())
-        setComparePagesList(result.data ?? null)
+        setComparePagesList(result.data?.data ?? null)
         return subscribe(setLoadingState)
     }, [result.data])
 
@@ -84,7 +84,7 @@ const PageList = ({ pages, isFetching }: PageListProps) => {
     return (
         <div className={`bg-white md:bg-yamier flex flex-wrap md:justify-center md:items-center 
                 `}>
-            {pages.map((page: PageData) => {
+            {pages.map((page: PageDataType) => {
 
                 if (!comparePages || !comparePagesList || (comparePages && comparePagesList && !page.content)) {
                     // for double pages, place second page before first page to accomodate japanese reading order

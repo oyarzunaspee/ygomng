@@ -2,7 +2,7 @@
 import { usePageContext } from "vike-react/usePageContext";
 import { navigate } from "vike/client/router";
 // types
-import type { VolumeData, CoverData } from "../types";
+import type { VolumeDataType, CoverDataType } from "#root/types/manga";
 import type { customPageContext } from "../../+onCreatePageContext";
 
 interface CardProps {
@@ -11,7 +11,7 @@ interface CardProps {
     setClickedChapter: React.Dispatch<React.SetStateAction<number>>
 }
 
-const Card = ({ volumes, covers, loading, clickedChapter, setClickedChapter }: {volumes: VolumeData[], covers: CoverData[]} & CardProps) => {
+const Card = ({ volumes, covers, loading, clickedChapter, setClickedChapter }: {volumes: VolumeDataType[], covers: CoverDataType[]} & CardProps) => {
 
 
     return (
@@ -40,7 +40,7 @@ const Card = ({ volumes, covers, loading, clickedChapter, setClickedChapter }: {
 }
 
 const CardItem = ({ volume, covers, chapterRange, loading, clickedChapter, setClickedChapter }: 
-    { volume: VolumeData, covers: CoverData[], chapterRange: [number, number] } & CardProps) => {
+    { volume: VolumeDataType, covers: CoverDataType[], chapterRange: [number, number] } & CardProps) => {
 
     const { urlParsed, bunkoban } = usePageContext() as customPageContext
 

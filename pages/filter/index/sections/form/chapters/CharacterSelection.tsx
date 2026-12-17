@@ -5,12 +5,12 @@ import { ArrowTurnDownRightIcon } from "@heroicons/react/24/solid";
 import { usePageContext } from "vike-react/usePageContext";
 // types
 import type { CommonProps } from "../FormBase";
-import type { DataFilterResponse, CharacterType } from "../../../../types";
+import type { FormDataType, CharacterType } from "#root/types/filter";
 
 const CharacterSelection = ({ control, setValue, register }: Omit<CommonProps, "getValues">) => {
     // vike
     const { data } = usePageContext()
-    const { filterData } = data as DataFilterResponse
+    const { groups } = data as FormDataType
 
     // states
     const [engNames, setEngNames] = useState(false)
@@ -54,7 +54,7 @@ const CharacterSelection = ({ control, setValue, register }: Omit<CommonProps, "
 
     // get object of alt character
     const getAltCharacter = (alt: string) => {
-        return filterData.groups.flatMap(g => g.characters).find(c => c.short === alt)
+        return groups.flatMap(g => g.characters).find(c => c.short === alt)
     }
 
     return (
@@ -73,7 +73,7 @@ const CharacterSelection = ({ control, setValue, register }: Omit<CommonProps, "
                         className="toggle text-white opacity-75 checked:opacity-100 checked:bg-link toggle-xs" />
                 </label>
             </div>
-            {filterData.groups.map((group, index) => {
+            {groups.map((group, index) => {
                 return (
                     <div key={`character-selection-group-${index}`} className="mt-3">
                         <span className="font-bold">
