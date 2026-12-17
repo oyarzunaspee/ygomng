@@ -3,7 +3,7 @@ import { usePageContext } from "vike-react/usePageContext";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/solid";
 import { navigate } from "vike/client/router";
 // components
-import ErrorComponent from "../../components/Error";
+import ErrorComponent from "#root/components/Error";
 
 export default function Page() {
   const { is404, abortStatusCode } = usePageContext();

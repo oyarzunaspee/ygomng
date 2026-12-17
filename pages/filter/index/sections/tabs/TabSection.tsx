@@ -3,8 +3,8 @@ import { useEffect } from "react";
 import { usePageContext } from "vike-react/usePageContext";
 import { navigate } from "vike/client/router";
 // redux
-import { useAppSelector, useAppDispatch } from "../../../../../store/hooks";
-import { changeFilterTab } from "../../../../../store/slices/currentOpenFilterTab";
+import { useAppSelector, useAppDispatch } from "#root/store/hooks";
+import { changeFilterTab } from "#root/store/slices/currentOpenFilterTab";
 // types
 import type { TabType, DataFilterResponse } from "../../../types";
 

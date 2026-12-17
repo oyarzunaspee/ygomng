@@ -5,7 +5,7 @@ import vike from "@vikejs/hono";
 import type { Server } from "vike/types";
 
 const app = new Hono()
-vike(app) // Attaches Vike
+vike(app)
 
 export default {
   fetch: app.fetch

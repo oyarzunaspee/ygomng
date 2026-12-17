@@ -1,6 +1,6 @@
-import IsonoPNG from "../assets/ebegging.png";
-import JonouchiPNG from "../assets/ebegging-sm.png"
-import { useMediaQuery } from "../hooks/mediaQuery";
+import IsonoPNG from "#root/assets/ebegging.png";
+import JonouchiPNG from "#root/assets/ebegging-sm.png"
+import { useMediaQuery } from "#root/hooks/mediaQuery";
 import * as Sentry from "@sentry/react";
 
 const ENV = import.meta.env.PUBLIC_ENV__ENV

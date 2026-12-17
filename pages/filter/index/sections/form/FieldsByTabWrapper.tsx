@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/solid";
 import { usePageContext } from "vike-react/usePageContext";
 // internal hooks
-import { useAppSelector } from "../../../../../store/hooks";
+import { useAppSelector } from "#root/store/hooks";
 // types
 import type { DataFilterResponse, TabType } from "../../../types";
 

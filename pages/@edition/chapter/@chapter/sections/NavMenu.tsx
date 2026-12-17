@@ -10,13 +10,13 @@ import {
     ArrowPathIcon
 } from "@heroicons/react/24/outline";
 // redux
-import { useAppSelector, useAppDispatch } from "../../../../../store/hooks";
-import { toggleCompare, closeScreen } from "../../../../../store/slices/pageMenu";
-import { toggleJumpTo } from "../../../../../store/slices/jumpToChapter";
+import { useAppSelector, useAppDispatch } from "#root/store/hooks";
+import { toggleCompare, closeScreen } from "#root/store/slices/pageMenu";
+import { toggleJumpTo } from "#root/store/slices/jumpToChapter";
 // types
 import type { customPageContext } from "../../../../+onCreatePageContext";
 // internal hooks
-import { useMediaQuery } from "../../../../../hooks/mediaQuery";
+import { useMediaQuery } from "#root/hooks/mediaQuery";
 // components
 import JumpTo from "./JumpTo";
 

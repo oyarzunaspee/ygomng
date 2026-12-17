@@ -2,11 +2,11 @@
 import { useState, useEffect, useRef } from "react";
 import { ChevronDownIcon, ChevronUpIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
 // redux
-import { useLazyGetVolumeChaptersQuery } from "../../../../../store/api/filterApi";
+import { useLazyGetVolumeChaptersQuery } from "#root/store/api/filterApi";
 // types
 import type { VolumeData } from "../../../../@edition/types";
 // components
-import ErrorComponent from "../../../../../components/Error";
+import ErrorComponent from "#root/components/Error";
 
 interface VolumeResultProps {
     volumeData: Partial<VolumeData>[]

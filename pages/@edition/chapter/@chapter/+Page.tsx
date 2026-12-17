@@ -3,12 +3,12 @@ import { usePageContext } from "vike-react/usePageContext";
 import { useEffect } from "react";
 import { ArrowPathIcon } from "@heroicons/react/24/outline";
 // redux
-import { useAppDispatch } from "../../../../store/hooks";
-import { setLastChapter } from "../../../../store/slices/maxNextChapter";
-import { toggleJumpTo } from "../../../../store/slices/jumpToChapter";
-import { useGetChapterQuery } from "../../../../store/api/mangaApi";
+import { useAppDispatch } from "#root/store/hooks";
+import { setLastChapter } from "#root/store/slices/maxNextChapter";
+import { toggleJumpTo } from "#root/store/slices/jumpToChapter";
+import { useGetChapterQuery } from "#root/store/api/mangaApi";
 // internal hooks
-import { useMediaQuery } from "../../../../hooks/mediaQuery";
+import { useMediaQuery } from "#root/hooks/mediaQuery";
 // types
 import type { customPageContext } from "../../../+onCreatePageContext";
 // components
@@ -16,9 +16,9 @@ import ScalePage from "./sections/ScalePage";
 import NavMenu from "./sections/NavMenu";
 import ProgressBar from "./sections/ProgressBar";
 import PageList from "./sections/PageList";
-import Splash from "../../../../components/Splash";
-import ErrorComponent from "../../../../components/Error";
-import donPNG from "../../../../assets/don.png";
+import Splash from "#root/components/Splash";
+import ErrorComponent from "#root/components/Error";
+import donPNG from "#root/assets/don.png";
 
 // import type { Data } from "./+data";
 

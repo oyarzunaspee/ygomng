@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { VolumeResponse, CoverResponse } from "../../pages/@edition/types";
-import type { ComparisonResponse } from "../../pages/@edition/chapter/@chapter/types";
-import type { ChapterResponse } from "../../pages/@edition/types";
+import type { VolumeResponse, CoverResponse } from "#root/pages/@edition/types";
+import type { ComparisonResponse } from "#root/pages/@edition/chapter/@chapter/types";
+import type { ChapterResponse } from "#root/pages/@edition/types";
 
 type VolumeParams = {
     bunkoban?: boolean;

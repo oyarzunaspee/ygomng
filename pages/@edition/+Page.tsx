@@ -3,9 +3,9 @@ import { usePageContext } from "vike-react/usePageContext";
 import { useData } from "vike-react/useData";
 import { useState, useEffect } from "react";
 // internal hooks
-import { getLoading, subscribe } from "../../hooks/loadingState";
+import { getLoading, subscribe } from "#root/hooks/loadingState";
 // redux
-import { useGetVolumeCoversQuery } from "../../store/api/mangaApi";
+import { useGetVolumeCoversQuery } from "#root/store/api/mangaApi";
 // types
 import type { customPageContext } from "../+onCreatePageContext";
 import type { Data } from "./+data";

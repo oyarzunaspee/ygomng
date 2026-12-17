@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useWatch } from "react-hook-form";
 import { usePageContext } from "vike-react/usePageContext";
 // components
-import WarningMessage from "../../../../../../components/Warning";
+import WarningMessage from "#root/components/Warning";
 // types
 import type { CommonProps } from "../FormBase";
 import type { DataFilterResponse } from "../../../../types";

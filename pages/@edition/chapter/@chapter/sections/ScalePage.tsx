@@ -1,10 +1,10 @@
 // external libraries
 import { ArrowsPointingInIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/solid";
 // redux
-import { useAppDispatch, useAppSelector } from "../../../../../store/hooks";
-import { handleToggle } from "../../../../../store/slices/isScreenAdjusted";
+import { useAppDispatch, useAppSelector } from "#root/store/hooks";
+import { handleToggle } from "#root/store/slices/isScreenAdjusted";
 // internal hooks
-import { useScrollVisibility } from "../../../../../hooks/scrollFade";
+import { useScrollVisibility } from "#root/hooks/scrollFade";
 
 const ScalePage = () => {
     // hooks

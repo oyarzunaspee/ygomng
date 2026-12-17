@@ -6,7 +6,7 @@ import { usePageContext } from "vike-react/usePageContext";
 import type { DataFilterResponse } from "../../../../types";
 import type { CommonProps } from "../FormBase";
 // components
-import WarningMessage from "../../../../../../components/Warning";
+import WarningMessage from "#root/components/Warning";
 
 
 const PageFilterSelection = ({ setValue, register, control }: Omit<CommonProps, "getValues">) => {

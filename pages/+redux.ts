@@ -1,2 +1,2 @@
-import { createStore } from '../store/createStore'
+import { createStore } from '#root/store/createStore'
 export default { createStore }

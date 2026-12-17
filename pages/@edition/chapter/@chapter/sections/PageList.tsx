@@ -2,14 +2,14 @@
 import { useRef, useState, useEffect } from "react";
 import { usePageContext } from "vike-react/usePageContext";
 // internal hooks
-import { useMediaQuery } from "../../../../../hooks/mediaQuery";
-import { getLoading, subscribe } from "../../../../../hooks/loadingState";
+import { useMediaQuery } from "#root/hooks/mediaQuery";
+import { getLoading, subscribe } from "#root/hooks/loadingState";
 // redux
-import { useAppSelector, useAppDispatch } from "../../../../../store/hooks";
-import { useLazyGetComparePagesQuery } from "../../../../../store/api/mangaApi";
-import { updateFetching } from "../../../../../store/slices/pageMenu";
-import { closeScreen } from "../../../../../store/slices/pageMenu";
-import { closeCompare } from "../../../../../store/slices/pageMenu";
+import { useAppSelector, useAppDispatch } from "#root/store/hooks";
+import { useLazyGetComparePagesQuery } from "#root/store/api/mangaApi";
+import { updateFetching } from "#root/store/slices/pageMenu";
+import { closeScreen } from "#root/store/slices/pageMenu";
+import { closeCompare } from "#root/store/slices/pageMenu";
 // components
 import PageComparison from "./PageComparison";
 // types

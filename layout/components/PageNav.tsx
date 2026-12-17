@@ -8,17 +8,17 @@ import {
 } from "@heroicons/react/24/outline";
 import { useState, useEffect } from "react";
 // redux
-import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { toggleMenu, toggleCompare, closeScreen } from "../../store/slices/pageMenu";
-import { toggleJumpTo } from "../../store/slices/jumpToChapter";
+import { useAppDispatch, useAppSelector } from "#root/store/hooks";
+import { toggleMenu, toggleCompare, closeScreen } from "#root/store/slices/pageMenu";
+import { toggleJumpTo } from "#root/store/slices/jumpToChapter";
 
 // internal hooks
-import { useOutsideClick } from "../../hooks/outsideClick";
-import { useScrollVisibility } from "../../hooks/scrollFade";
-import { getLoading, subscribe } from "../../hooks/loadingState";
+import { useOutsideClick } from "#root/hooks/outsideClick";
+import { useScrollVisibility } from "#root/hooks/scrollFade";
+import { getLoading, subscribe } from "#root/hooks/loadingState";
 
 // types
-import type { customPageContext } from "../../pages/+onCreatePageContext";
+import type { customPageContext } from "#root/pages/+onCreatePageContext";
 
 
 const PageNav = () => {

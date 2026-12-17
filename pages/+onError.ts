@@ -1,5 +1,5 @@
 import * as Sentry from "@sentry/react";
-import type { Config } from 'vike/types'
+import type { Config } from "vike/types";
 
 const ENV = import.meta.env.PUBLIC_ENV__ENV
 

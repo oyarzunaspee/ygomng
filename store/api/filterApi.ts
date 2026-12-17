@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { ResponseResultType, ResponseVolumeChaptersType } from "../../pages/filter/types";
-import type { ChapterData } from "../../pages/@edition/types";
+import type { ResponseResultType, ResponseVolumeChaptersType } from "#root/pages/filter/types";
+import type { ChapterData } from "#root/pages/@edition/types";
 
 
 

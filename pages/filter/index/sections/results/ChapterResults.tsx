@@ -5,9 +5,9 @@ import {
     useState
 } from "react";
 // internal hooks
-import { getLoading, subscribe } from "../../../../../hooks/loadingState";
+import { getLoading, subscribe } from "#root/hooks/loadingState";
 // redux
-import { useAppSelector } from "../../../../../store/hooks";
+import { useAppSelector } from "#root/store/hooks";
 // types
 import type { ChapterData } from "../../../../@edition/types";
 

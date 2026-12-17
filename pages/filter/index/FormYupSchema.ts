@@ -1,5 +1,5 @@
 import * as yup from "yup";
-import { useAppSelector } from "../../../store/hooks";
+import { useAppSelector } from "#root/store/hooks";
 import type { DataFilterType } from "../types";
 
 const buildSchema = (filterData: DataFilterType) => {

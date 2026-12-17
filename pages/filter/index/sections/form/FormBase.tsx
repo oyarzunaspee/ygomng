@@ -4,7 +4,7 @@ import { usePageContext } from "vike-react/usePageContext";
 import { useForm, Control } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 // redux
-import { useAppSelector } from "../../../../../store/hooks";
+import { useAppSelector } from "#root/store/hooks";
 // components
 import buildSchema from "../../FormYupSchema";
 import EditionSelection from "./volumes/EditionSelection";

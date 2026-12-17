@@ -4,17 +4,17 @@ import { usePageContext } from "vike-react/usePageContext";
 import { navigate } from "vike/client/router";
 import { MagnifyingGlassCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
 // internal hooks
-import { useMediaQuery } from "../../../../../hooks/mediaQuery";
+import { useMediaQuery } from "#root/hooks/mediaQuery";
 // redux
-import { useAppSelector, useAppDispatch } from "../../../../../store/hooks";
-import { updateCachedFilters, clearCachedFilters } from "../../../../../store/slices/cachedFiltersByTab";
-import { updateRequestedQueriesState } from "../../../../../store/slices/requestedQueriesPresent";
+import { useAppSelector, useAppDispatch } from "#root/store/hooks";
+import { updateCachedFilters, clearCachedFilters } from "#root/store/slices/cachedFiltersByTab";
+import { updateRequestedQueriesState } from "#root/store/slices/requestedQueriesPresent";
 // types
 import type { FormType } from "../../../types";
 import type { UseFormHandleSubmit, FieldErrors } from "react-hook-form";
 import type { DataFilterResponse } from "../../../types";
 // components
-import WarningMessage from "../../../../../components/Warning";
+import WarningMessage from "#root/components/Warning";
 
 interface FilterButtonProps {
     errors: FieldErrors

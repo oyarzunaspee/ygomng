@@ -7,13 +7,13 @@ import {
 import { navigate } from "vike/client/router";
 import { usePageContext } from "vike-react/usePageContext";
 // redux
-import { useAppSelector, useAppDispatch } from "../../../../../store/hooks";
-import { toggleJumpTo } from "../../../../../store/slices/jumpToChapter";
+import { useAppSelector, useAppDispatch } from "#root/store/hooks";
+import { toggleJumpTo } from "#root/store/slices/jumpToChapter";
 // internal hooks
-import { useOutsideClick } from "../../../../../hooks/outsideClick";
-import { useMediaQuery } from "../../../../../hooks/mediaQuery";
+import { useOutsideClick } from "#root/hooks/outsideClick";
+import { useMediaQuery } from "#root/hooks/mediaQuery";
 // types
-import type { customPageContext } from "../../../../+onCreatePageContext";
+import type { customPageContext } from "#root/+onCreatePageContext";
 import type { VolumeData, VolumeResponse } from "../../../types";
 
 

@@ -2,9 +2,9 @@
 import { useEffect } from "react";
 import { usePageContext } from "vike-react/usePageContext";
 // redux
-import { useAppSelector, useAppDispatch } from "../../../../../store/hooks";
-import { useGetFilterResultsQuery } from "../../../../../store/api/filterApi";
-import { updateRequestedQueriesState } from "../../../../../store/slices/requestedQueriesPresent";
+import { useAppSelector, useAppDispatch } from "#root/store/hooks";
+import { useGetFilterResultsQuery } from "#root/store/api/filterApi";
+import { updateRequestedQueriesState } from "#root/store/slices/requestedQueriesPresent";
 // types
 import type { VolumeData, ChapterData } from "../../../../@edition/types";
 import type { PageFilterData } from "../../../types";
@@ -13,7 +13,7 @@ import VolumeResults from "./VolumeResults";
 import ChapterResults from "./ChapterResults";
 import PageResults from "./PageResults";
 import ResultsLoading from "./ResultsLoading";
-import ErrorComponent from "../../../../../components/Error";
+import ErrorComponent from "#root/components/Error";
 
 
 const FilteredResults = () => {

@@ -1,6 +1,6 @@
 import { ArrowPathIcon, ArrowUturnLeftIcon } from "@heroicons/react/24/outline";
 import { MouseEventHandler } from "react";
-import donPNG from "../assets/don.png"
+import donPNG from "#root/assets/don.png"
 
 const ErrorComponent = ({error, handleError, action, back, children}: 
     {error: string, handleError: MouseEventHandler<HTMLDivElement>, action: string, back?: boolean, children?: React.ReactNode}) => {

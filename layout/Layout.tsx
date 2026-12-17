@@ -3,12 +3,12 @@ import "./styles.css";
 import { usePageContext } from "vike-react/usePageContext";
 import type { ReactNode } from "react";
 // types
-import type { customPageContext } from "../pages/+onCreatePageContext";
+import type { customPageContext } from "#root/pages/+onCreatePageContext";
 // components
 import RegularNav from "./components/RegularNav";
 import PageNav from "./components/PageNav";
 import Content from "./components/Content";
-import Splash from "../components/Splash";
+import Splash from "#root/components/Splash";
 
 
 export default function Layout({ children }: { children: React.ReactNode }) {

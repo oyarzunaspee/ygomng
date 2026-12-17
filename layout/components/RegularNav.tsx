@@ -8,10 +8,10 @@ import {
 import { navigate } from "vike/client/router";
 import { useState, useEffect } from "react";
 // internal hooks
-import { useScrollVisibility } from "../../hooks/scrollFade";
-import { getLoading, subscribe } from "../../hooks/loadingState";
+import { useScrollVisibility } from "#root/hooks/scrollFade";
+import { getLoading, subscribe } from "#root/hooks/loadingState";
 // types
-import type { customPageContext } from "../../pages/+onCreatePageContext";
+import type { customPageContext } from "#root/pages/+onCreatePageContext";
 
 const RegularNav = () => {
     const { urlParsed, fullView, bunkoban } = usePageContext() as customPageContext

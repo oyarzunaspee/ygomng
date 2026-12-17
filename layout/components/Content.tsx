@@ -1,7 +1,7 @@
-import ScrollTop from "../../components/ScrollTop";
-import EBegging from "../../components/EBegging";
+import ScrollTop from "#root/components/ScrollTop";
+import EBegging from "#root/components/EBegging";
 import { usePageContext } from "vike-react/usePageContext";
-import type { customPageContext } from "../../pages/+onCreatePageContext";
+import type { customPageContext } from "#root/pages/+onCreatePageContext";
 
 const Content = ({ children, isChapterPage }: { children: React.ReactNode, isChapterPage: RegExpMatchArray | null }) => {
     const { isErrorPage } = usePageContext() as customPageContext

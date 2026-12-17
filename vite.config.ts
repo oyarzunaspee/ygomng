@@ -7,6 +7,11 @@ import { vercel } from "vite-plugin-vercel/vite";
 
 
 export default defineConfig({
+  resolve: {
+    alias: {
+     "#root": import.meta.dirname,
+    }
+  },
   plugins: [
     vike(),
     vercel(),

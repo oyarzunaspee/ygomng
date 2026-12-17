@@ -1,4 +1,4 @@
-import { setLoading } from "../hooks/loadingState";
+import { setLoading } from "#root/hooks/loadingState";
 
 export async function onPageTransitionEnd() {
   setLoading(false)

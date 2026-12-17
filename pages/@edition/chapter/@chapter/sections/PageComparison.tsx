@@ -1,10 +1,10 @@
-import { useAppSelector } from "../../../../../store/hooks";
-import { useMediaQuery } from "../../../../../hooks/mediaQuery";
+import { useAppSelector } from "#root/store/hooks";
+import { useMediaQuery } from "#root/hooks/mediaQuery";
 import {
     ComparisonItem,
     ComparisonHandle,
     Comparison
-} from "../../../../../components/shadcn/components/ui/comparison";
+} from "#root/components/shadcn/components/ui/comparison";
 import type { PageData } from "../types";
 
 const PageComparison = ({ page, comparePages, i }: { page: PageData, comparePages?: Partial<PageData>[], i: number }) => {
